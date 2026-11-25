@@ -7,6 +7,7 @@ import {
 } from '../../data/components'
 import { useAppStore } from '../../store/useAppStore'
 import { ComponentIcon } from '../common/ComponentIcon'
+import { PartsTree } from '../../ui/PartsTree'
 
 const NORMALIZE_MAP = {
   à: 'a', â: 'a', ä: 'a', é: 'e', è: 'e', ê: 'e', ë: 'e',
@@ -26,6 +27,7 @@ const initialOpenCategories = Object.fromEntries(
 
 export function LeftExplorer() {
   const [query, setQuery] = useState('')
+  const [view, setView] = useState('components')
   const [openCategories, setOpenCategories] = useState(initialOpenCategories)
   const selectedId = useAppStore((state) => state.selectedId)
   const hoveredId = useAppStore((state) => state.hoveredId)
@@ -96,6 +98,31 @@ export function LeftExplorer() {
         </button>
       </div>
 
+      <div className="explorer-tabs" role="tablist" aria-label="Vues de l'explorateur">
+        <button
+          type="button"
+          role="tab"
+          aria-selected={view === 'components'}
+          className={`explorer-tab ${view === 'components' ? 'is-active' : ''}`}
+          onClick={() => setView('components')}
+        >
+          Composants
+        </button>
+        <button
+          type="button"
+          role="tab"
+          aria-selected={view === 'assembly'}
+          className={`explorer-tab ${view === 'assembly' ? 'is-active' : ''}`}
+          onClick={() => setView('assembly')}
+        >
+          Assemblage
+        </button>
+      </div>
+
+      {view === 'assembly' ? (
+        <PartsTree />
+      ) : (
+        <>
       <div className="explorer-summary">
         <span>{COMPONENTS.length} fiches</span>
         <span className="summary-dot" aria-hidden="true" />
@@ -222,6 +249,8 @@ export function LeftExplorer() {
           pédagogiques et ne prétendent pas être présentes dans le GLB.
         </p>
       </div>
+        </>
+      )}
     </aside>
   )
 }

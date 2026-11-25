@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "quizzes": [
+    {
+      "id": "quiz_components",
+      "title": "Quiz : composants",
+      "questions": [
+        {
+          "id": "q1",
+          "question": "Quel composant convertit l'énergie cinétique en chaleur lors du freinage ?",
+          "choices": ["Le moteur", "Le disque de frein", "Le radiateur", "L'échappement"],
+          "correct": 1,
+          "explanation": "Le disque de frein reçoit les plaquettes et dissipe l'énergie sous forme de chaleur."
+        },
+        {
+          "id": "q2",
+          "question": "Quel outil est nécessaire pour démonter un étrier ?",
+          "choices": ["Clé à bougies", "Douille 14 mm", "Tournevis plat", "Cric"],
+          "correct": 1,
+          "explanation": "L'étrier est fixé par des boulons de 14 mm."
+        },
+        {
+          "id": "q3",
+          "question": "Avant de démonter l'étrier, que faut-il retirer ?",
+          "choices": ["Le moteur", "La roue", "Le capot", "Le volant"],
+          "correct": 1,
+          "explanation": "La roue masque l'étrier ; elle doit être retirée d'abord."
+        }
+      ]
+    }
+  ]
+}

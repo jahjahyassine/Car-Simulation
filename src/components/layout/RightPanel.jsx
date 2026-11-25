@@ -34,6 +34,11 @@ import {
 import { useAppStore } from '../../store/useAppStore'
 import { ComponentIcon } from '../common/ComponentIcon'
 import { Switch } from '../common/Switch'
+import { DisassemblyPanel } from '../../ui/DisassemblyPanel'
+import { LayersPanel } from '../../ui/LayersPanel'
+import { EducationPanel } from '../../ui/EducationPanel'
+import { MaintenancePanel } from '../../ui/MaintenancePanel'
+import { Drawing2DPanel } from '../../ui/Drawing2DPanel'
 
 const numberFormatter = new Intl.NumberFormat('fr-FR')
 const decimalFormatter = new Intl.NumberFormat('fr-FR', {
@@ -669,6 +674,11 @@ export function RightPanel() {
     }
     if (mode === 'config') return { kicker: 'Atelier', title: 'Configuration' }
     if (mode === 'exploded') return { kicker: 'Vue éclatée', title: 'Anatomie 3D' }
+    if (mode === 'disassembly') return { kicker: 'Atelier', title: 'Démontage' }
+    if (mode === 'systems') return { kicker: 'Vue', title: 'Systèmes / Couches' }
+    if (mode === 'education') return { kicker: 'Apprentissage', title: 'Éducation' }
+    if (mode === 'maintenance') return { kicker: 'Atelier', title: 'Maintenance' }
+    if (mode === 'drawing') return { kicker: 'Dessin', title: 'Dessin 2D' }
     if (mode === 'explore') return { kicker: 'Guide', title: 'Explorer' }
     return { kicker: 'Le projet', title: 'Vue d’ensemble' }
   }, [mode, selectedComponent])
@@ -716,6 +726,16 @@ export function RightPanel() {
           <ConfigContent />
         ) : mode === 'exploded' ? (
           <ExplodedContent />
+        ) : mode === 'disassembly' ? (
+          <DisassemblyPanel />
+        ) : mode === 'systems' ? (
+          <LayersPanel />
+        ) : mode === 'education' ? (
+          <EducationPanel />
+        ) : mode === 'maintenance' ? (
+          <MaintenancePanel />
+        ) : mode === 'drawing' ? (
+          <Drawing2DPanel />
         ) : mode === 'explore' ? (
           <ExploreContent />
         ) : (

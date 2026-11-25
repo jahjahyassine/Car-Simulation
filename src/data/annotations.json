@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "annotations": [
+    { "id": "ann_wheel", "partId": "wheel_lf", "text": "Roue : seul contact avec la route.", "offset": [0, 0.6, 0] },
+    { "id": "ann_disc", "partId": "disc_lf", "text": "Disque : surface de friction.", "offset": [0, 0, 0] },
+    { "id": "ann_caliper", "partId": "caliper_lf", "text": "Étrier : pince les plaquettes.", "offset": [0, 0.3, 0] },
+    { "id": "ann_radiator", "partId": "radiator", "text": "Radiateur : évacue la chaleur.", "offset": [0, 0.4, 0] },
+    { "id": "ann_cockpit", "partId": "cockpit", "text": "Habitacle : poste de conduite.", "offset": [0, 0.5, 0] },
+    { "id": "ann_exhaust", "partId": "exhaust", "text": "Échappement : évacue les gaz.", "offset": [0, 0.3, 0] }
+  ]
+}

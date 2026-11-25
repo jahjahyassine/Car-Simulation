@@ -1,0 +1,141 @@
+/* Phase 1 — assembly tree & explorer tabs */
+.explorer-tabs {
+  display: flex;
+  gap: 0.4rem;
+  padding: 0.6rem 0.8rem 0.4rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+.explorer-tab {
+  flex: 1;
+  padding: 0.45rem 0.6rem;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.03);
+  color: rgba(255, 255, 255, 0.6);
+  border: 1px solid transparent;
+  font-size: 0.8rem;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.explorer-tab.is-active {
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.12);
+}
+.parts-tree {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+}
+.parts-tree-header {
+  padding: 0.8rem 0.8rem 0.4rem;
+}
+.parts-tree-header h3 {
+  margin: 0.15rem 0 0;
+  font-size: 1rem;
+}
+.parts-tree-scroll {
+  flex: 1;
+  overflow: auto;
+  padding: 0.4rem 0.6rem 0.8rem;
+}
+.parts-tree-system {
+  margin-bottom: 0.35rem;
+}
+.parts-tree-system-toggle {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.4rem 0.5rem;
+  border-radius: 8px;
+  background: transparent;
+  color: inherit;
+  border: 1px solid transparent;
+  cursor: pointer;
+  font-size: 0.85rem;
+}
+.parts-tree-system-toggle:hover {
+  background: rgba(255, 255, 255, 0.04);
+}
+.parts-tree-swatch {
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  flex-shrink: 0;
+}
+.parts-tree-count {
+  margin-left: auto;
+  font-size: 0.72rem;
+  opacity: 0.5;
+}
+.parts-tree-list {
+  list-style: none;
+  margin: 0.25rem 0 0.5rem 0.9rem;
+  padding: 0;
+}
+.parts-tree-item {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.25rem 0.4rem;
+  border-radius: 6px;
+  font-size: 0.8rem;
+}
+.parts-tree-item.is-selected {
+  background: rgba(255, 45, 61, 0.12);
+}
+.parts-tree-item.is-removed {
+  opacity: 0.45;
+  text-decoration: line-through;
+}
+.parts-tree-item.is-hidden {
+  opacity: 0.35;
+}
+.parts-tree-name {
+  flex: 1;
+  text-align: left;
+  background: transparent;
+  border: none;
+  color: inherit;
+  cursor: pointer;
+  padding: 0;
+  font-size: 0.8rem;
+}
+.parts-tree-visibility {
+  background: transparent;
+  border: none;
+  color: inherit;
+  cursor: pointer;
+  opacity: 0.6;
+  padding: 0;
+  display: flex;
+}
+.parts-tree-visibility:hover {
+  opacity: 1;
+}
+.parts-tree-removed {
+  color: #ff6a70;
+  display: flex;
+}
+.parts-tree-detail {
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  padding: 0.7rem 0.8rem;
+  font-size: 0.8rem;
+}
+.parts-tree-detail p {
+  margin: 0.3rem 0 0.5rem;
+  opacity: 0.75;
+}
+.parts-tree-detail dl {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.25rem 0.6rem;
+  margin: 0;
+}
+.parts-tree-detail dt {
+  opacity: 0.5;
+}
+.parts-tree-detail dd {
+  margin: 0;
+}

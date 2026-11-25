@@ -40,6 +40,7 @@ export const useAppStore = create((set, get) => ({
 
   modelReady: false,
   modelStats: null,
+  modelRegistry: null,
 
   setMode: (mode) => {
     const state = get()
@@ -81,6 +82,72 @@ export const useAppStore = create((set, get) => ({
         explosionTarget: state.explosionTarget < 0.15 ? 0.62 : state.explosionTarget,
         selectedId: null,
         camera: { preset: 'threeQuarter', nonce: state.camera.nonce + 1 },
+        mobileLeft: false,
+        mobileRight: false,
+      })
+      return
+    }
+
+    if (mode === 'disassembly') {
+      set({
+        mode,
+        selectedId: null,
+        explosionTarget: 0,
+        mobileLeft: false,
+        mobileRight: true,
+      })
+      return
+    }
+
+    if (mode === 'systems') {
+      set({
+        mode,
+        selectedId: null,
+        explosionTarget: 0,
+        mobileLeft: false,
+        mobileRight: true,
+      })
+      return
+    }
+
+    if (mode === 'education') {
+      set({
+        mode,
+        selectedId: null,
+        explosionTarget: 0,
+        mobileLeft: false,
+        mobileRight: true,
+      })
+      return
+    }
+
+    if (mode === 'maintenance') {
+      set({
+        mode,
+        selectedId: null,
+        explosionTarget: 0,
+        mobileLeft: false,
+        mobileRight: true,
+      })
+      return
+    }
+
+    if (mode === 'drawing') {
+      set({
+        mode,
+        selectedId: null,
+        explosionTarget: 0,
+        mobileLeft: false,
+        mobileRight: true,
+      })
+      return
+    }
+
+    if (mode === 'factory') {
+      set({
+        mode,
+        selectedId: null,
+        explosionTarget: 0,
         mobileLeft: false,
         mobileRight: false,
       })
@@ -201,6 +268,7 @@ export const useAppStore = create((set, get) => ({
 
   setModelReady: (ready) => set({ modelReady: ready }),
   setModelStats: (stats) => set({ modelStats: stats }),
+  setModelRegistry: (registry) => set({ modelRegistry: registry }),
   setAssetError: (message) => set({ assetError: message, modelReady: false }),
 
   getPaintData: () => getPaint(get().paintId),

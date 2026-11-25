@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "tours": [
+    {
+      "id": "tour_brakes",
+      "title": "Comment fonctionne le freinage ?",
+      "steps": [
+        { "title": "La roue", "text": "La roue tourne avec le véhicule. Le disque est solidaire de la roue.", "camera": "left", "partId": "wheel_lf" },
+        { "title": "Le disque", "text": "Le disque tourne avec la roue et offre une surface de friction.", "camera": "left", "partId": "disc_lf" },
+        { "title": "L'étrier", "text": "L'étrier est fixe et pince les plaquettes contre le disque.", "camera": "left", "partId": "caliper_lf" },
+        { "title": "Énergie", "text": "L'énergie cinétique est convertie en chaleur par friction.", "camera": "threeQuarter", "partId": null }
+      ]
+    },
+    {
+      "id": "tour_cooling",
+      "title": "Le refroidissement",
+      "steps": [
+        { "title": "Le radiateur", "text": "Le radiateur évacue la chaleur du liquide de refroidissement.", "camera": "front", "partId": "radiator" },
+        { "title": "Le flux", "text": "L'air traverse le radiateur et emporte la chaleur.", "camera": "front", "partId": "radiator" }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "id": "change_brake_pads",
+  "title": "Remplacer les plaquettes de frein",
+  "difficulty": 2,
+  "symptoms": ["Bruit de grincement au freinage.", "Pédale spongieuse."],
+  "diagnosis": {
+    "question": "Quelle est la cause probable ?",
+    "choices": ["Batterie faible", "Plaquettes usées", "Pneu crevé", "Radiateur bouché"],
+    "correct": 1
+  },
+  "steps": [
+    { "id": "s1", "action": "remove", "target": "wheel_lf", "tool": "wrench_lug", "hint": "Retirez la roue.", "points": 10 },
+    { "id": "s2", "action": "remove", "target": "caliper_lf", "tool": "socket_14mm", "hint": "Retirez l'étrier.", "points": 10 },
+    { "id": "s3", "action": "install", "target": "caliper_lf", "tool": "socket_14mm", "hint": "Remontez l'étrier.", "points": 10 },
+    { "id": "s4", "action": "install", "target": "wheel_lf", "tool": "wrench_lug", "hint": "Remontez la roue.", "points": 10 }
+  ],
+  "errors": [{ "ifOutOfOrder": true, "message": "Retirez d'abord la roue." }],
+  "faultVisual": { "part": "caliper_lf", "material": "worn" }
+}

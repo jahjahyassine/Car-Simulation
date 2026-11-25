@@ -14,6 +14,9 @@ import {
   updateTransparency,
 } from '../../utils/modelRegistry'
 import { useAppStore, usePaint, useRim } from '../../store/useAppStore'
+import { useAssemblyStore } from '../../state/useAssemblyStore'
+import { PARTS } from '../../modules/assembly'
+import { transformManager } from '../../core/TransformManager'
 
 useGLTF.preload(modelUrl)
 
@@ -35,6 +38,8 @@ export function CarModel({ onRegistry }) {
   const driving = useAppStore((state) => state.driving)
   const wheelSpeed = useAppStore((state) => state.wheelSpeed)
   const doorsOpen = useAppStore((state) => state.doorsOpen)
+  const removedParts = useAssemblyStore((state) => state.removed)
+  const hiddenParts = useAssemblyStore((state) => state.hidden)
   const headlights = useAppStore((state) => state.headlights)
   const taillights = useAppStore((state) => state.taillights)
   const paint = usePaint()
@@ -71,6 +76,8 @@ export function CarModel({ onRegistry }) {
   const { registry, scale, offset, dimensions } = prepared
 
   useEffect(() => {
+    // Register all nodes for additive transform channels (base captured once).
+    registry.scene.traverse((o) => transformManager.register(o))
     onRegistry?.(registry)
     setModelStats({
       ...registry.modelStats,
@@ -106,6 +113,18 @@ export function CarModel({ onRegistry }) {
     updateTransparency(registry, transparency)
     invalidate()
   }, [invalidate, registry, transparency])
+
+  useEffect(() => {
+    const removedSet = new Set(removedParts)
+    const hiddenSet = new Set(hiddenParts)
+    for (const part of PARTS) {
+      const node = registry.scene.getObjectByName(part.meshNode)
+      if (!node) continue
+      const isGone = removedSet.has(part.id) || hiddenSet.has(part.id)
+      node.visible = !isGone
+    }
+    invalidate()
+  }, [hiddenParts, invalidate, registry, removedParts])
 
   useEffect(() => {
     updateLightMaterials(registry, { headlights, taillights })

@@ -2,6 +2,7 @@ import { Suspense, useCallback, useState } from 'react'
 import { Canvas } from '@react-three/fiber'
 import * as THREE from 'three'
 import { CarModel } from './CarModel'
+import { AnnotationLayer } from '../../ui/AnnotationLayer'
 import { CameraRig } from './CameraRig'
 import { DrivingRoad } from './DrivingRoad'
 import { LightRig } from './LightRig'
@@ -17,9 +18,11 @@ export function Viewer() {
   const clearSelection = useAppStore((state) => state.clearSelection)
   const setAssetError = useAppStore((state) => state.setAssetError)
 
+  const setModelRegistry = useAppStore((state) => state.setModelRegistry)
   const handleRegistry = useCallback((nextRegistry) => {
     setRegistry(nextRegistry)
-  }, [])
+    setModelRegistry(nextRegistry)
+  }, [setModelRegistry])
 
   const handleError = useCallback(
     (error) => {
@@ -87,6 +90,7 @@ export function Viewer() {
             <StudioFloor />
             <DrivingRoad />
             <CarModel onRegistry={handleRegistry} />
+            <AnnotationLayer />
             <LightRig />
           </Suspense>
           <CameraRig registry={registry} />

@@ -1,0 +1,17 @@
+{
+  "id": "replace_headlight",
+  "title": "Remplacer une ampoule de phare",
+  "difficulty": 1,
+  "symptoms": ["Phare avant gauche ne s'allume plus.", "Voyant tableau de bord."],
+  "diagnosis": {
+    "question": "Quelle est la cause probable ?",
+    "choices": ["Batterie déchargée", "Ampoule grillée", "Alternateur HS", "Fusible OK"],
+    "correct": 1
+  },
+  "steps": [
+    { "id": "s1", "action": "remove", "target": "lights_front", "tool": "wrench_10mm", "hint": "Retirez l'optique.", "points": 10 },
+    { "id": "s2", "action": "install", "target": "lights_front", "tool": "wrench_10mm", "hint": "Remontez l'optique.", "points": 10 }
+  ],
+  "errors": [],
+  "faultVisual": { "part": "lights_front", "material": "worn" }
+}

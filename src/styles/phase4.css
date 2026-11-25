@@ -1,0 +1,59 @@
+/* Phase 4 — education */
+.annotation-label {
+  background: rgba(8, 9, 11, 0.85);
+  color: #fff;
+  padding: 0.3rem 0.55rem;
+  border-radius: 6px;
+  font-size: 0.72rem;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  white-space: nowrap;
+  pointer-events: none;
+}
+.tour-step {
+  margin: 0.6rem 0;
+}
+.tour-step strong {
+  display: block;
+  margin-bottom: 0.3rem;
+}
+.tour-step p {
+  margin: 0;
+  opacity: 0.8;
+  font-size: 0.85rem;
+}
+.quiz-question {
+  margin-bottom: 0.9rem;
+  padding-bottom: 0.7rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+.quiz-choice {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  margin: 0.25rem 0;
+  padding: 0.45rem 0.6rem;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: inherit;
+  cursor: pointer;
+  font-size: 0.8rem;
+  text-align: left;
+}
+.quiz-choice.is-chosen {
+  border-color: rgba(255, 255, 255, 0.3);
+  background: rgba(255, 255, 255, 0.08);
+}
+.quiz-choice.is-correct {
+  border-color: rgba(63, 163, 77, 0.6);
+  background: rgba(63, 163, 77, 0.15);
+}
+.quiz-choice.is-wrong {
+  border-color: rgba(180, 18, 32, 0.6);
+  background: rgba(180, 18, 32, 0.15);
+}
+.quiz-score {
+  font-weight: 600;
+  margin-top: 0.6rem;
+}

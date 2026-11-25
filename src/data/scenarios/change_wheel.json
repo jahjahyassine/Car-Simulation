@@ -1,0 +1,17 @@
+{
+  "id": "change_wheel",
+  "title": "Changer une roue",
+  "difficulty": 1,
+  "symptoms": ["Crevaison : la voiture penche et vibre.", "Perte de pression détectée."],
+  "diagnosis": {
+    "question": "Quelle est la cause probable ?",
+    "choices": ["Batterie déchargée", "Crevaison", "Surchauffe moteur", "Freins usés"],
+    "correct": 1
+  },
+  "steps": [
+    { "id": "s1", "action": "remove", "target": "wheel_rf", "tool": "wrench_lug", "hint": "Retirez la roue crevée.", "points": 10 },
+    { "id": "s2", "action": "install", "target": "wheel_rf", "tool": "wrench_lug", "hint": "Montez la roue de secours.", "points": 10 }
+  ],
+  "errors": [{ "ifOutOfOrder": true, "message": "Retirez d'abord la roue." }],
+  "faultVisual": { "part": "wheel_rf", "material": "worn" }
+}

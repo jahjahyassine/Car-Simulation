@@ -1,0 +1,899 @@
+{
+  "version": 1,
+  "parts": [
+    {
+      "id": "wheel_lf",
+      "name": "Roue avant gauche",
+      "meshNode": "WHEEL_LF",
+      "system": "wheels",
+      "parent": null,
+      "requires_removed": [],
+      "fasteners": [
+        "lug_lf_1",
+        "lug_lf_2",
+        "lug_lf_3",
+        "lug_lf_4",
+        "lug_lf_5"
+      ],
+      "removal": {
+        "type": "translate",
+        "vector": [
+          -1.42,
+          0.035,
+          0
+        ],
+        "duration": 0.8
+      },
+      "explode": {
+        "direction": [
+          -1,
+          0,
+          0
+        ],
+        "distance": 1.42
+      },
+      "tool": "wrench_lug",
+      "info": {
+        "role": "Contact avec la route et transmission des efforts.",
+        "material": "Alliage + pneu slick",
+        "wearSigns": "Usure de la gomme, déformations",
+        "lifespanKm": "Course"
+      },
+      "layerType": "functional"
+    },
+    {
+      "id": "wheel_lr",
+      "name": "Roue arrière gauche",
+      "meshNode": "WHEEL_LR",
+      "system": "wheels",
+      "parent": null,
+      "requires_removed": [],
+      "fasteners": [
+        "lug_lr_1",
+        "lug_lr_2",
+        "lug_lr_3",
+        "lug_lr_4",
+        "lug_lr_5"
+      ],
+      "removal": {
+        "type": "translate",
+        "vector": [
+          -1.42,
+          0.035,
+          0
+        ],
+        "duration": 0.8
+      },
+      "explode": {
+        "direction": [
+          -1,
+          0,
+          0
+        ],
+        "distance": 1.42
+      },
+      "tool": "wrench_lug",
+      "info": {
+        "role": "Contact avec la route et transmission des efforts.",
+        "material": "Alliage + pneu slick",
+        "wearSigns": "Usure de la gomme",
+        "lifespanKm": "Course"
+      },
+      "layerType": "functional"
+    },
+    {
+      "id": "wheel_rf",
+      "name": "Roue avant droite",
+      "meshNode": "WHEEL_RF",
+      "system": "wheels",
+      "parent": null,
+      "requires_removed": [],
+      "fasteners": [
+        "lug_rf_1",
+        "lug_rf_2",
+        "lug_rf_3",
+        "lug_rf_4",
+        "lug_rf_5"
+      ],
+      "removal": {
+        "type": "translate",
+        "vector": [
+          1.42,
+          0.035,
+          0
+        ],
+        "duration": 0.8
+      },
+      "explode": {
+        "direction": [
+          1,
+          0,
+          0
+        ],
+        "distance": 1.42
+      },
+      "tool": "wrench_lug",
+      "info": {
+        "role": "Contact avec la route et transmission des efforts.",
+        "material": "Alliage + pneu slick",
+        "wearSigns": "Usure de la gomme",
+        "lifespanKm": "Course"
+      },
+      "layerType": "functional"
+    },
+    {
+      "id": "wheel_rr",
+      "name": "Roue arrière droite",
+      "meshNode": "WHEEL_RR",
+      "system": "wheels",
+      "parent": null,
+      "requires_removed": [],
+      "fasteners": [
+        "lug_rr_1",
+        "lug_rr_2",
+        "lug_rr_3",
+        "lug_rr_4",
+        "lug_rr_5"
+      ],
+      "removal": {
+        "type": "translate",
+        "vector": [
+          1.42,
+          0.035,
+          0
+        ],
+        "duration": 0.8
+      },
+      "explode": {
+        "direction": [
+          1,
+          0,
+          0
+        ],
+        "distance": 1.42
+      },
+      "tool": "wrench_lug",
+      "info": {
+        "role": "Contact avec la route et transmission des efforts.",
+        "material": "Alliage + pneu slick",
+        "wearSigns": "Usure de la gomme",
+        "lifespanKm": "Course"
+      },
+      "layerType": "functional"
+    },
+    {
+      "id": "disc_lf",
+      "name": "Disque de frein AV gauche",
+      "meshNode": "DISC_LF",
+      "system": "brakes",
+      "parent": "wheel_lf",
+      "requires_removed": [
+        "wheel_lf"
+      ],
+      "fasteners": [],
+      "removal": {
+        "type": "translate",
+        "vector": [
+          -0.5,
+          0.04,
+          0
+        ],
+        "duration": 0.7
+      },
+      "explode": {
+        "direction": [
+          -1,
+          0,
+          0
+        ],
+        "distance": 0.5
+      },
+      "tool": "none",
+      "info": {
+        "role": "Surface de friction pour le freinage.",
+        "material": "Fonte / carbone-céramique",
+        "wearSigns": "Voilage, fissures thermiques",
+        "lifespanKm": "50000"
+      },
+      "layerType": "functional"
+    },
+    {
+      "id": "disc_lr",
+      "name": "Disque de frein AR gauche",
+      "meshNode": "DISC_LR",
+      "system": "brakes",
+      "parent": "wheel_lr",
+      "requires_removed": [
+        "wheel_lr"
+      ],
+      "fasteners": [],
+      "removal": {
+        "type": "translate",
+        "vector": [
+          -0.5,
+          0.04,
+          0
+        ],
+        "duration": 0.7
+      },
+      "explode": {
+        "direction": [
+          -1,
+          0,
+          0
+        ],
+        "distance": 0.5
+      },
+      "tool": "none",
+      "info": {
+        "role": "Surface de friction pour le freinage.",
+        "material": "Fonte / carbone-céramique",
+        "wearSigns": "Voilage, fissures thermiques",
+        "lifespanKm": "50000"
+      },
+      "layerType": "functional"
+    },
+    {
+      "id": "disc_rf",
+      "name": "Disque de frein AV droite",
+      "meshNode": "DISC_RF",
+      "system": "brakes",
+      "parent": "wheel_rf",
+      "requires_removed": [
+        "wheel_rf"
+      ],
+      "fasteners": [],
+      "removal": {
+        "type": "translate",
+        "vector": [
+          0.5,
+          0.04,
+          0
+        ],
+        "duration": 0.7
+      },
+      "explode": {
+        "direction": [
+          1,
+          0,
+          0
+        ],
+        "distance": 0.5
+      },
+      "tool": "none",
+      "info": {
+        "role": "Surface de friction pour le freinage.",
+        "material": "Fonte / carbone-céramique",
+        "wearSigns": "Voilage, fissures thermiques",
+        "lifespanKm": "50000"
+      },
+      "layerType": "functional"
+    },
+    {
+      "id": "disc_rr",
+      "name": "Disque de frein AR droite",
+      "meshNode": "DISC_RR",
+      "system": "brakes",
+      "parent": "wheel_rr",
+      "requires_removed": [
+        "wheel_rr"
+      ],
+      "fasteners": [],
+      "removal": {
+        "type": "translate",
+        "vector": [
+          0.5,
+          0.04,
+          0
+        ],
+        "duration": 0.7
+      },
+      "explode": {
+        "direction": [
+          1,
+          0,
+          0
+        ],
+        "distance": 0.5
+      },
+      "tool": "none",
+      "info": {
+        "role": "Surface de friction pour le freinage.",
+        "material": "Fonte / carbone-céramique",
+        "wearSigns": "Voilage, fissures thermiques",
+        "lifespanKm": "50000"
+      },
+      "layerType": "functional"
+    },
+    {
+      "id": "caliper_lf",
+      "name": "Étrier AV gauche",
+      "meshNode": "SUSP_LF",
+      "system": "brakes",
+      "parent": "wheel_lf",
+      "requires_removed": [
+        "wheel_lf"
+      ],
+      "fasteners": [
+        "bolt_caliper_lf_1",
+        "bolt_caliper_lf_2"
+      ],
+      "removal": {
+        "type": "translate",
+        "vector": [
+          -0.96,
+          0.055,
+          0
+        ],
+        "duration": 0.7
+      },
+      "explode": {
+        "direction": [
+          -1,
+          0,
+          0
+        ],
+        "distance": 0.96
+      },
+      "tool": "socket_14mm",
+      "info": {
+        "role": "Pincer les plaquettes contre le disque.",
+        "material": "Aluminium anodisé",
+        "wearSigns": "Fuite de liquide, grippage",
+        "lifespanKm": "80000"
+      },
+      "layerType": "functional"
+    },
+    {
+      "id": "caliper_lr",
+      "name": "Étrier AR gauche",
+      "meshNode": "SUSP_LR",
+      "system": "brakes",
+      "parent": "wheel_lr",
+      "requires_removed": [
+        "wheel_lr"
+      ],
+      "fasteners": [
+        "bolt_caliper_lr_1",
+        "bolt_caliper_lr_2"
+      ],
+      "removal": {
+        "type": "translate",
+        "vector": [
+          -0.96,
+          0.055,
+          0
+        ],
+        "duration": 0.7
+      },
+      "explode": {
+        "direction": [
+          -1,
+          0,
+          0
+        ],
+        "distance": 0.96
+      },
+      "tool": "socket_14mm",
+      "info": {
+        "role": "Pincer les plaquettes contre le disque.",
+        "material": "Aluminium anodisé",
+        "wearSigns": "Fuite de liquide, grippage",
+        "lifespanKm": "80000"
+      },
+      "layerType": "functional"
+    },
+    {
+      "id": "caliper_rf",
+      "name": "Étrier AV droite",
+      "meshNode": "SUSP_RF",
+      "system": "brakes",
+      "parent": "wheel_rf",
+      "requires_removed": [
+        "wheel_rf"
+      ],
+      "fasteners": [
+        "bolt_caliper_rf_1",
+        "bolt_caliper_rf_2"
+      ],
+      "removal": {
+        "type": "translate",
+        "vector": [
+          0.96,
+          0.055,
+          0
+        ],
+        "duration": 0.7
+      },
+      "explode": {
+        "direction": [
+          1,
+          0,
+          0
+        ],
+        "distance": 0.96
+      },
+      "tool": "socket_14mm",
+      "info": {
+        "role": "Pincer les plaquettes contre le disque.",
+        "material": "Aluminium anodisé",
+        "wearSigns": "Fuite de liquide, grippage",
+        "lifespanKm": "80000"
+      },
+      "layerType": "functional"
+    },
+    {
+      "id": "caliper_rr",
+      "name": "Étrier AR droite",
+      "meshNode": "SUSP_RR",
+      "system": "brakes",
+      "parent": "wheel_rr",
+      "requires_removed": [
+        "wheel_rr"
+      ],
+      "fasteners": [
+        "bolt_caliper_rr_1",
+        "bolt_caliper_rr_2"
+      ],
+      "removal": {
+        "type": "translate",
+        "vector": [
+          0.96,
+          0.055,
+          0
+        ],
+        "duration": 0.7
+      },
+      "explode": {
+        "direction": [
+          1,
+          0,
+          0
+        ],
+        "distance": 0.96
+      },
+      "tool": "socket_14mm",
+      "info": {
+        "role": "Pincer les plaquettes contre le disque.",
+        "material": "Aluminium anodisé",
+        "wearSigns": "Fuite de liquide, grippage",
+        "lifespanKm": "80000"
+      },
+      "layerType": "functional"
+    },
+    {
+      "id": "door_l",
+      "name": "Portière gauche",
+      "meshNode": "DOOR_L",
+      "system": "body",
+      "parent": null,
+      "requires_removed": [],
+      "fasteners": [
+        "hinge_l_top",
+        "hinge_l_bottom"
+      ],
+      "removal": {
+        "type": "translate",
+        "vector": [
+          -1.15,
+          0.36,
+          0.08
+        ],
+        "duration": 0.9
+      },
+      "explode": {
+        "direction": [
+          -1,
+          0.3,
+          0.1
+        ],
+        "distance": 1.2
+      },
+      "tool": "wrench_10mm",
+      "info": {
+        "role": "Accès à bord et protection latérale.",
+        "material": "Composite carbone",
+        "wearSigns": "Jeu de charnière",
+        "lifespanKm": "—"
+      },
+      "layerType": "functional"
+    },
+    {
+      "id": "door_r",
+      "name": "Portière droite",
+      "meshNode": "DOOR_R",
+      "system": "body",
+      "parent": null,
+      "requires_removed": [],
+      "fasteners": [
+        "hinge_r_top",
+        "hinge_r_bottom"
+      ],
+      "removal": {
+        "type": "translate",
+        "vector": [
+          1.15,
+          0.36,
+          0.08
+        ],
+        "duration": 0.9
+      },
+      "explode": {
+        "direction": [
+          1,
+          0.3,
+          0.1
+        ],
+        "distance": 1.2
+      },
+      "tool": "wrench_10mm",
+      "info": {
+        "role": "Accès à bord et protection latérale.",
+        "material": "Composite carbone",
+        "wearSigns": "Jeu de charnière",
+        "lifespanKm": "—"
+      },
+      "layerType": "functional"
+    },
+    {
+      "id": "mirror_l",
+      "name": "Rétroviseur gauche",
+      "meshNode": "MIRROR_L",
+      "system": "body",
+      "parent": "door_l",
+      "requires_removed": [
+        "door_l"
+      ],
+      "fasteners": [
+        "mirror_l_bolt"
+      ],
+      "removal": {
+        "type": "translate",
+        "vector": [
+          -0.4,
+          0.1,
+          0.1
+        ],
+        "duration": 0.6
+      },
+      "explode": {
+        "direction": [
+          -0.5,
+          0.2,
+          0.2
+        ],
+        "distance": 0.5
+      },
+      "tool": "wrench_8mm",
+      "info": {
+        "role": "Vision arrière et latérale.",
+        "material": "Composite + verre",
+        "wearSigns": "Jeu, oxydation",
+        "lifespanKm": "—"
+      },
+      "layerType": "functional"
+    },
+    {
+      "id": "mirror_r",
+      "name": "Rétroviseur droit",
+      "meshNode": "MIRROR_R",
+      "system": "body",
+      "parent": "door_r",
+      "requires_removed": [
+        "door_r"
+      ],
+      "fasteners": [
+        "mirror_r_bolt"
+      ],
+      "removal": {
+        "type": "translate",
+        "vector": [
+          0.4,
+          0.1,
+          0.1
+        ],
+        "duration": 0.6
+      },
+      "explode": {
+        "direction": [
+          0.5,
+          0.2,
+          0.2
+        ],
+        "distance": 0.5
+      },
+      "tool": "wrench_8mm",
+      "info": {
+        "role": "Vision arrière et latérale.",
+        "material": "Composite + verre",
+        "wearSigns": "Jeu, oxydation",
+        "lifespanKm": "—"
+      },
+      "layerType": "functional"
+    },
+    {
+      "id": "radiator",
+      "name": "Radiateur",
+      "meshNode": "GEO_CHASSIS_RADIATOR",
+      "system": "cooling",
+      "parent": null,
+      "requires_removed": [],
+      "fasteners": [
+        "rad_bolt_1",
+        "rad_bolt_2"
+      ],
+      "removal": {
+        "type": "translate",
+        "vector": [
+          0,
+          -0.02,
+          0.42
+        ],
+        "duration": 0.7
+      },
+      "explode": {
+        "direction": [
+          0,
+          0,
+          1
+        ],
+        "distance": 0.42
+      },
+      "tool": "socket_10mm",
+      "info": {
+        "role": "Évacuer la chaleur du groupe motopropulseur.",
+        "material": "Aluminium",
+        "wearSigns": "Fuites, ailettes tordues",
+        "lifespanKm": "100000"
+      },
+      "layerType": "functional"
+    },
+    {
+      "id": "chassis",
+      "name": "Châssis (cellule)",
+      "meshNode": "GEO_CHASSIS_KEVLAR",
+      "system": "chassis",
+      "parent": null,
+      "requires_removed": [],
+      "fasteners": [],
+      "removal": {
+        "type": "translate",
+        "vector": [
+          0,
+          0.02,
+          0
+        ],
+        "duration": 0.5
+      },
+      "explode": {
+        "direction": [
+          0,
+          1,
+          0
+        ],
+        "distance": 0.02
+      },
+      "tool": "none",
+      "info": {
+        "role": "Structure porteuse.",
+        "material": "Kevlar / composite",
+        "wearSigns": "Fissures, déformations",
+        "lifespanKm": "—"
+      },
+      "layerType": "functional"
+    },
+    {
+      "id": "exhaust",
+      "name": "Échappement",
+      "meshNode": "GEO_EXALST",
+      "system": "exhaust",
+      "parent": null,
+      "requires_removed": [],
+      "fasteners": [
+        "exhaust_bolt_1",
+        "exhaust_bolt_2"
+      ],
+      "removal": {
+        "type": "translate",
+        "vector": [
+          0,
+          -0.1,
+          -0.42
+        ],
+        "duration": 0.7
+      },
+      "explode": {
+        "direction": [
+          0,
+          0,
+          -1
+        ],
+        "distance": 0.42
+      },
+      "tool": "socket_13mm",
+      "info": {
+        "role": "Évacuer les gaz brûlés.",
+        "material": "Inconel / acier",
+        "wearSigns": "Corrosion, fuites",
+        "lifespanKm": "—"
+      },
+      "layerType": "functional"
+    },
+    {
+      "id": "cockpit",
+      "name": "Habitacle",
+      "meshNode": "COCKPIT_HR",
+      "system": "interior",
+      "parent": null,
+      "requires_removed": [],
+      "fasteners": [],
+      "removal": {
+        "type": "translate",
+        "vector": [
+          0,
+          0.28,
+          0
+        ],
+        "duration": 0.7
+      },
+      "explode": {
+        "direction": [
+          0,
+          1,
+          0
+        ],
+        "distance": 0.28
+      },
+      "tool": "none",
+      "info": {
+        "role": "Poste de conduite et sécurité.",
+        "material": "Composite + tissu",
+        "wearSigns": "Usure des sièges",
+        "lifespanKm": "—"
+      },
+      "layerType": "functional"
+    },
+    {
+      "id": "wiper",
+      "name": "Essuie-glace",
+      "meshNode": "WIPER",
+      "system": "body",
+      "parent": null,
+      "requires_removed": [],
+      "fasteners": [
+        "wiper_nut"
+      ],
+      "removal": {
+        "type": "translate",
+        "vector": [
+          0,
+          0.62,
+          0
+        ],
+        "duration": 0.6
+      },
+      "explode": {
+        "direction": [
+          0,
+          1,
+          0
+        ],
+        "distance": 0.62
+      },
+      "tool": "wrench_13mm",
+      "info": {
+        "role": "Nettoyer le pare-brise.",
+        "material": "Caoutchouc + métal",
+        "wearSigns": "Traces, raclage",
+        "lifespanKm": "20000"
+      },
+      "layerType": "functional"
+    },
+    {
+      "id": "fuel_cap",
+      "name": "Bouchon de réservoir",
+      "meshNode": "EXT_TAMP_FUEL",
+      "system": "fuel",
+      "parent": null,
+      "requires_removed": [],
+      "fasteners": [],
+      "removal": {
+        "type": "translate",
+        "vector": [
+          0.2,
+          0.1,
+          -0.3
+        ],
+        "duration": 0.5
+      },
+      "explode": {
+        "direction": [
+          0.5,
+          0.2,
+          -0.5
+        ],
+        "distance": 0.4
+      },
+      "tool": "none",
+      "info": {
+        "role": "Accès au réservoir de carburant.",
+        "material": "Plastique",
+        "wearSigns": "Fuite, joint usé",
+        "lifespanKm": "—"
+      },
+      "layerType": "functional"
+    },
+    {
+      "id": "lights_front",
+      "name": "Optiques avant",
+      "meshNode": "ST_FRONT_LF",
+      "system": "lighting",
+      "parent": null,
+      "requires_removed": [],
+      "fasteners": [
+        "light_front_bolt"
+      ],
+      "removal": {
+        "type": "translate",
+        "vector": [
+          0,
+          0.22,
+          0.52
+        ],
+        "duration": 0.6
+      },
+      "explode": {
+        "direction": [
+          0,
+          0.3,
+          1
+        ],
+        "distance": 0.6
+      },
+      "tool": "wrench_10mm",
+      "info": {
+        "role": "Éclairer la piste.",
+        "material": "Polycarbonate + LED",
+        "wearSigns": "Jaunissement, buée",
+        "lifespanKm": "—"
+      },
+      "layerType": "functional"
+    },
+    {
+      "id": "lights_rear",
+      "name": "Feux arrière",
+      "meshNode": "ST_REAR",
+      "system": "lighting",
+      "parent": null,
+      "requires_removed": [],
+      "fasteners": [
+        "light_rear_bolt"
+      ],
+      "removal": {
+        "type": "translate",
+        "vector": [
+          0,
+          0.22,
+          -0.52
+        ],
+        "duration": 0.6
+      },
+      "explode": {
+        "direction": [
+          0,
+          0.3,
+          -1
+        ],
+        "distance": 0.6
+      },
+      "tool": "wrench_10mm",
+      "info": {
+        "role": "Signaler la présence.",
+        "material": "Polycarbonate + LED",
+        "wearSigns": "LED défaillante",
+        "lifespanKm": "—"
+      },
+      "layerType": "functional"
+    }
+  ]
+}

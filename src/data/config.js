@@ -191,7 +191,13 @@ export const APP_MODES = [
   { id: 'overview', label: "Vue d'ensemble", short: 'Aperçu', index: '01' },
   { id: 'explore', label: 'Explorer', short: 'Explorer', index: '02' },
   { id: 'exploded', label: 'Vue éclatée', short: 'Éclaté', index: '03' },
-  { id: 'config', label: 'Configuration', short: 'Config.', index: '04' },
+  { id: 'disassembly', label: 'Démontage', short: 'Démont.', index: '04' },
+  { id: 'systems', label: 'Systèmes', short: 'Couches', index: '05' },
+  { id: 'education', label: 'Éducation', short: 'Éduc.', index: '06' },
+  { id: 'maintenance', label: 'Maintenance', short: 'Maint.', index: '07' },
+  { id: 'drawing', label: 'Dessin 2D', short: 'Dessin', index: '08' },
+  { id: 'factory', label: 'Moteur procédural', short: 'Factory', index: '09' },
+  { id: 'config', label: 'Configuration', short: 'Config.', index: '10' },
 ]
 
 export const QUALITY = {

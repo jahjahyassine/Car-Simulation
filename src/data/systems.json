@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "systems": [
+    { "id": "body", "name": "Carrosserie", "color": "#b9bec6", "opacity": 0.35, "offset": [0, 0.62, 0], "available": true },
+    { "id": "chassis", "name": "Châssis", "color": "#5b6470", "opacity": 0.85, "offset": [0, 0.02, 0], "available": true },
+    { "id": "engine", "name": "Moteur", "color": "#c94a3a", "opacity": 0.9, "offset": [0, 0.1, 0.6], "available": false },
+    { "id": "transmission", "name": "Transmission", "color": "#d98a3a", "opacity": 0.9, "offset": [0, 0.05, 0.3], "available": false },
+    { "id": "brakes", "name": "Freinage", "color": "#b41220", "opacity": 0.95, "offset": [-1.0, 0.05, 0], "available": true },
+    { "id": "suspension", "name": "Suspension", "color": "#3fa34d", "opacity": 0.9, "offset": [-1.2, 0.0, 0], "available": false },
+    { "id": "electrical", "name": "Électrique", "color": "#f2c94c", "opacity": 0.9, "offset": [0, 0.3, 0], "available": true },
+    { "id": "cooling", "name": "Refroidissement", "color": "#3f7a9c", "opacity": 0.9, "offset": [0, -0.02, 0.5], "available": true },
+    { "id": "exhaust", "name": "Échappement", "color": "#7a7a7a", "opacity": 0.9, "offset": [0, -0.1, -0.5], "available": true },
+    { "id": "fuel", "name": "Carburant", "color": "#9b59b6", "opacity": 0.9, "offset": [0, 0.1, -0.3], "available": true },
+    { "id": "wheels", "name": "Roues", "color": "#202328", "opacity": 1, "offset": [-1.4, 0.0, 0], "available": true },
+    { "id": "interior", "name": "Habitacle", "color": "#8b6f47", "opacity": 0.9, "offset": [0, 0.28, 0], "available": true },
+    { "id": "lighting", "name": "Éclairage", "color": "#eaf4ff", "opacity": 0.9, "offset": [0, 0.25, 0.6], "available": true }
+  ]
+}

@@ -1,0 +1,17 @@
+/* Phase 6 — drawing 2D */
+.drawing-preview {
+  background: #fff;
+  border-radius: 8px;
+  padding: 0.5rem;
+  margin: 0.6rem 0;
+  min-height: 200px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+.drawing-preview svg {
+  width: 100%;
+  height: auto;
+  max-height: 260px;
+}

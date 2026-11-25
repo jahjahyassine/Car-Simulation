@@ -6,13 +6,17 @@ import { BottomBar } from './components/layout/BottomBar'
 import { StageHud } from './components/layout/StageHud'
 import { LoadingOverlay } from './components/layout/LoadingOverlay'
 import { Viewer } from './components/viewer/Viewer'
+import { FactoryViewer } from './components/viewer/FactoryViewer'
 import { useAppStore } from './store/useAppStore'
+import { modeController } from './core/ModeController'
+import { eventBus } from './core/EventBus'
 
 export default function App() {
   const mobileLeft = useAppStore((state) => state.mobileLeft)
   const mobileRight = useAppStore((state) => state.mobileRight)
   const closeMobilePanels = useAppStore((state) => state.closeMobilePanels)
   const openMobileLeft = useAppStore((state) => state.openMobileLeft)
+  const mode = useAppStore((state) => state.mode)
 
   useEffect(() => {
     const onKeyDown = (event) => {
@@ -51,6 +55,28 @@ export default function App() {
     return () => window.removeEventListener('keydown', onKeyDown)
   }, [openMobileLeft])
 
+  // Mode controller: register lightweight handlers once
+  useEffect(() => {
+    const handlers = {
+      explore: {
+        enter: (ctx) => { useAppStore.getState().setExplosion?.(0) },
+        exit: () => {},
+      },
+      layers: {
+        enter: () => { useAppStore.getState() },
+        exit: () => {},
+      },
+    }
+    for (const [m, h] of Object.entries(handlers)) modeController.register(m, h)
+    return () => { for (const m of Object.keys(handlers)) modeController.unregister(m) }
+  }, [])
+
+  // React to mode changes
+  useEffect(() => {
+    const ctx = { registry: useAppStore.getState().modelRegistry }
+    modeController.switchTo(mode, ctx)
+  }, [mode])
+
   return (
     <div className="app-shell">
       <a className="skip-link" href="#stage">
@@ -60,9 +86,9 @@ export default function App() {
       <main className="workspace">
         <LeftExplorer />
         <section className="stage-shell" id="stage" aria-label="Scène 3D interactive">
-          <Viewer />
-          <StageHud />
-          <BottomBar />
+          {mode === 'factory' ? <FactoryViewer /> : <Viewer />}
+          {mode !== 'factory' ? <StageHud /> : null}
+          {mode !== 'factory' ? <BottomBar /> : null}
         </section>
         <RightPanel />
         <div

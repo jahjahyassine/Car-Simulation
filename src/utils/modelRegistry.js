@@ -1,4 +1,5 @@
 import * as THREE from 'three'
+import { transformManager } from '../core/TransformManager'
 import {
   COMPONENTS,
   FALLBACK_COMPONENT,
@@ -583,7 +584,9 @@ export function updateLightMaterials(registry, { headlights, taillights }) {
 export function applyExplosion(registry, amount) {
   if (!registry) return
   for (const entry of registry.explodeEntries) {
-    entry.node.position.copy(entry.base).addScaledVector(entry.vector, amount)
+    const node = entry.node
+    transformManager.register(node)
+    transformManager.setChannel(node, 'explode', entry.vector.clone().multiplyScalar(amount))
   }
 }
 
