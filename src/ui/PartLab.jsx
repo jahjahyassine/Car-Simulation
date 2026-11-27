@@ -42,13 +42,13 @@ export function PartLab({ partId }) {
   if (meshes.length === 0) return <p className="subtle-note">Géométrie non disponible.</p>
 
   return (
-    <div style={{ height: 260, borderRadius: 8, overflow: 'hidden', background: '#0b0d12' }}>
+    <div className="part-lab" style={{ height: 260, borderRadius: 10, overflow: 'hidden' }}>
       <Canvas camera={{ position: [2, 1.5, 2], fov: 40 }}>
-        <ambientLight intensity={0.7} />
-        <directionalLight position={[3, 4, 2]} intensity={1.1} />
+        <ambientLight intensity={0.85} />
+        <directionalLight position={[3, 4, 2]} intensity={1.2} />
         <primitive object={group} />
-        <OrbitControls enableDamping autoRotate autoRotateSpeed={0.8} />
-        <gridHelper args={[4, 20, '#333', '#222']} />
+        <OrbitControls enableDamping autoRotate autoRotateSpeed={0.8} enablePan={false} />
+        <gridHelper args={[4, 20, '#d3d0c8', '#e6e3dc']} />
       </Canvas>
     </div>
   )

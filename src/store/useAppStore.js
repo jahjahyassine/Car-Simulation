@@ -18,6 +18,8 @@ export const useAppStore = create((set, get) => ({
 
   mobileLeft: false,
   mobileRight: false,
+  leftOpen: false,
+  rightOpen: false,
 
   assetError: null,
 
@@ -49,10 +51,16 @@ export const useAppStore = create((set, get) => ({
       return
     }
 
+    const base = {
+      mode,
+      selectedId: null,
+      mobileLeft: false,
+      mobileRight: false,
+    }
+
     if (mode === 'overview') {
       set({
-        mode,
-        selectedId: null,
+        ...base,
         explosionTarget: 0,
         transparency: false,
         driving: false,
@@ -60,109 +68,50 @@ export const useAppStore = create((set, get) => ({
         doorsOpen: false,
         camera: { preset: 'threeQuarter', nonce: state.camera.nonce + 1 },
         componentFocusRequest: null,
-        mobileLeft: false,
-        mobileRight: false,
+        leftOpen: false,
+        rightOpen: false,
       })
       return
     }
 
     if (mode === 'explore') {
       set({
-        mode,
+        ...base,
         explosionTarget: 0,
-        mobileLeft: false,
-        mobileRight: false,
-      })
-      return
-    }
-
-    if (mode === 'exploded') {
-      set({
-        mode,
-        explosionTarget: state.explosionTarget < 0.15 ? 0.62 : state.explosionTarget,
-        selectedId: null,
-        camera: { preset: 'threeQuarter', nonce: state.camera.nonce + 1 },
-        mobileLeft: false,
-        mobileRight: false,
-      })
-      return
-    }
-
-    if (mode === 'disassembly') {
-      set({
-        mode,
-        selectedId: null,
-        explosionTarget: 0,
-        mobileLeft: false,
-        mobileRight: true,
-      })
-      return
-    }
-
-    if (mode === 'systems') {
-      set({
-        mode,
-        selectedId: null,
-        explosionTarget: 0,
-        mobileLeft: false,
-        mobileRight: true,
-      })
-      return
-    }
-
-    if (mode === 'education') {
-      set({
-        mode,
-        selectedId: null,
-        explosionTarget: 0,
-        mobileLeft: false,
-        mobileRight: true,
-      })
-      return
-    }
-
-    if (mode === 'maintenance') {
-      set({
-        mode,
-        selectedId: null,
-        explosionTarget: 0,
-        mobileLeft: false,
-        mobileRight: true,
-      })
-      return
-    }
-
-    if (mode === 'drawing') {
-      set({
-        mode,
-        selectedId: null,
-        explosionTarget: 0,
-        mobileLeft: false,
-        mobileRight: true,
+        leftOpen: true,
+        rightOpen: false,
       })
       return
     }
 
     if (mode === 'factory') {
       set({
-        mode,
-        selectedId: null,
+        ...base,
         explosionTarget: 0,
-        mobileLeft: false,
-        mobileRight: false,
+        leftOpen: false,
+        rightOpen: false,
       })
       return
     }
 
-    if (mode === 'config') {
+    if (mode === 'exploded') {
       set({
-        mode,
-        selectedId: null,
-        explosionTarget: 0,
-        mobileLeft: false,
-        mobileRight: true,
+        ...base,
+        explosionTarget: state.explosionTarget < 0.15 ? 0.62 : state.explosionTarget,
+        camera: { preset: 'threeQuarter', nonce: state.camera.nonce + 1 },
+        leftOpen: false,
+        rightOpen: true,
       })
+      return
     }
+
+    // Engineering and configuration modes live in the contextual panel.
+    set({
+      ...base,
+      explosionTarget: 0,
+      leftOpen: false,
+      rightOpen: true,
+    })
   },
 
   selectComponent: (id) => {
@@ -177,10 +126,16 @@ export const useAppStore = create((set, get) => ({
       mode: state.mode === 'exploded' ? 'exploded' : 'explore',
       mobileLeft: false,
       mobileRight: true,
+      rightOpen: true,
     })
   },
 
   clearSelection: () => set({ selectedId: null, mobileRight: false }),
+
+  toggleLeft: () => set((state) => ({ leftOpen: !state.leftOpen })),
+  toggleRight: () => set((state) => ({ rightOpen: !state.rightOpen })),
+  setLeftOpen: (leftOpen) => set({ leftOpen }),
+  setRightOpen: (rightOpen) => set({ rightOpen }),
 
   setHovered: (id) => {
     if (get().hoveredId !== id) set({ hoveredId: id })
@@ -202,13 +157,17 @@ export const useAppStore = create((set, get) => ({
   setExplosion: (value) => {
     const explosionTarget = Math.max(0, Math.min(1, Number(value)))
     const state = get()
-    const mode =
-      explosionTarget > 0.01 && state.mode !== 'exploded'
-        ? 'exploded'
-        : explosionTarget === 0 && state.mode === 'exploded'
-          ? 'explore'
-          : state.mode
-    set({ explosionTarget, mode })
+    const entering = explosionTarget > 0.01 && state.mode !== 'exploded'
+    const mode = entering
+      ? 'exploded'
+      : explosionTarget === 0 && state.mode === 'exploded'
+        ? 'explore'
+        : state.mode
+    set({
+      explosionTarget,
+      mode,
+      ...(entering ? { rightOpen: true } : {}),
+    })
   },
 
   toggleTransparency: () => set((state) => ({ transparency: !state.transparency })),
@@ -246,6 +205,8 @@ export const useAppStore = create((set, get) => ({
       hoveredId: null,
       mobileLeft: false,
       mobileRight: false,
+      leftOpen: false,
+      rightOpen: false,
       camera: { preset: 'threeQuarter', nonce: state.camera.nonce + 1 },
       autoRotate: false,
       explosionTarget: 0,

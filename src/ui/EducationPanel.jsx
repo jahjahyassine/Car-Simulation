@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { BookOpen, Play, CheckCircle2, XCircle, Box } from 'lucide-react'
 import { PartLab } from './PartLab'
 import toursData from '../data/tours.json'
+
 import quizzesData from '../data/quizzes.json'
 import { PARTS } from '../modules/assembly'
 import { useAssemblyStore } from '../state/useAssemblyStore'
@@ -185,4 +186,8 @@ export function EducationPanel() {
       </div>
     </div>
   )
+}
+
+function SectionTitle({ children }) {
+  return <h4 className="detail-section-title">{children}</h4>
 }

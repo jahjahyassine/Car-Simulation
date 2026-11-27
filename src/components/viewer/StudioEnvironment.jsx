@@ -3,6 +3,7 @@ import { useEnvironmentData } from '../../store/useAppStore'
 
 export function StudioEnvironment() {
   const environment = useEnvironmentData()
+  const isLight = environment.scheme === 'light'
 
   return (
     <>
@@ -14,11 +15,11 @@ export function StudioEnvironment() {
       />
       <fog attach="fog" args={[environment.fog, 11, 28]} />
 
-      <ambientLight intensity={0.13} color={environment.fill} />
+      <ambientLight intensity={isLight ? 0.22 : 0.13} color={environment.fill} />
       <hemisphereLight
-        intensity={0.2}
+        intensity={isLight ? 0.32 : 0.2}
         color={environment.accent}
-        groundColor={environment.fog}
+        groundColor={isLight ? environment.floorOuter : environment.fog}
       />
       <directionalLight
         position={[5.5, 7.5, 4.5]}
@@ -32,7 +33,7 @@ export function StudioEnvironment() {
       />
       <pointLight
         position={[3.6, 1.15, -4.2]}
-        intensity={13}
+        intensity={isLight ? 8 : 13}
         distance={9}
         decay={2}
         color={environment.rim}
@@ -42,7 +43,7 @@ export function StudioEnvironment() {
         target-position={[0, 0, 0]}
         angle={0.58}
         penumbra={1}
-        intensity={28}
+        intensity={isLight ? 22 : 28}
         distance={18}
         decay={1.7}
         color={environment.accent}

@@ -21,13 +21,12 @@ export class ErrorBoundary extends Component {
 
   render() {
     if (this.state.hasError) {
+      if (this.props.fallback !== undefined) return this.props.fallback
       return (
-        this.props.fallback ?? (
-          <div className="viewer-error-fallback">
-            <span className="eyebrow">Moteur 3D indisponible</span>
-            <p>Le modèle n’a pas pu être chargé.</p>
-          </div>
-        )
+        <div className="viewer-error-fallback">
+          <span className="eyebrow">Moteur 3D indisponible</span>
+          <p>Le modèle n’a pas pu être chargé.</p>
+        </div>
       )
     }
 

@@ -8,9 +8,7 @@ import '@fontsource/space-grotesk/600.css'
 import '@fontsource/space-grotesk/700.css'
 import App from './App'
 import './styles/global.css'
-import './styles/phase1.css'
-import './styles/phase3.css'
-import './styles/phase4.css'
-import './styles/phase6.css'
+import './styles/panels.css'
+import './styles/responsive.css'
 
 createRoot(document.getElementById('root')).render(<App />)

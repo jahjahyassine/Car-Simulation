@@ -8,6 +8,7 @@ export function StageHud() {
   const hoveredId = useAppStore((state) => state.hoveredId)
   const selectedId = useAppStore((state) => state.selectedId)
   const modelStats = useAppStore((state) => state.modelStats)
+  const mode = useAppStore((state) => state.mode)
 
   const readout = hoveredId
     ? { label: 'Survol', component: COMPONENT_BY_ID[hoveredId] }
@@ -17,57 +18,56 @@ export function StageHud() {
 
   const component = readout?.component
   const category = component ? CATEGORY_BY_ID[component.category] : null
+  const showCaption = mode === 'overview' || mode === 'explore'
 
   return (
     <div className="stage-hud">
-      <div className="stage-heading">
-        <span className="stage-kicker">
-          <span className="status-dot" />
-          Étude 3D · WebGL temps réel
+      {showCaption ? (
+        <div className="stage-caption">
+          <span className="stage-overline">
+            <span className="stage-rule" aria-hidden="true" />
+            Porsche · Étude du modèle
+          </span>
+          <div className="stage-title-row">
+            <h1>
+              <span>992</span> GT3 R
+            </h1>
+            <span className="stage-type">Type 992</span>
+          </div>
+          <p className="stage-meta">
+            {modelStats?.meshes
+              ? `${numberFormatter.format(modelStats.meshes)} maillages`
+              : 'Modèle 3D local'}
+            {modelStats?.triangles
+              ? ` · ${numberFormatter.format(modelStats.triangles)} triangles`
+              : ''}
+          </p>
+        </div>
+      ) : (
+        <span className="stage-overline stage-overline-compact">
+          <span className="stage-rule" aria-hidden="true" />
+          Porsche 992 GT3 R
         </span>
-        <h1>
-          <span>992</span> GT3 R
-        </h1>
-        <p>Lecture pédagogique du modèle Porsche</p>
-      </div>
+      )}
 
-      <div className={`stage-readout ${component ? 'has-component' : ''}`}>
-        {component ? (
-          <>
-            <span className="readout-kicker">{readout.label}</span>
-            <div className="readout-main">
-              <span className="readout-icon">
-                <ComponentIcon name={component.icon} size={19} />
-              </span>
-              <div>
-                <strong>{component.name}</strong>
-                <span>{category?.label}</span>
-              </div>
-            </div>
-            <span
-              className={`readout-status ${component.available ? 'is-available' : 'is-info-only'}`}
-            >
-              <span className="status-dot" />
-              {component.available ? 'Géométrie présente' : 'Fiche pédagogique'}
+      {component ? (
+        <div className={`stage-readout ${component.available ? 'is-available' : 'is-info-only'}`}>
+          <span className="readout-kicker">{readout.label}</span>
+          <div className="readout-main">
+            <span className="readout-icon">
+              <ComponentIcon name={component.icon} size={18} />
             </span>
-          </>
-        ) : (
-          <>
-            <span className="readout-kicker">Modèle source</span>
-            <div className="readout-data">
-              <span>
-                <strong>{numberFormatter.format(modelStats?.meshes ?? 0)}</strong>
-                maillages
-              </span>
-              <span>
-                <strong>{numberFormatter.format(modelStats?.triangles ?? 0)}</strong>
-                triangles
-              </span>
+            <div>
+              <strong>{component.name}</strong>
+              <span>{category?.label}</span>
             </div>
-            <span className="readout-foot">Fichier GLB local · aucune donnée distante</span>
-          </>
-        )}
-      </div>
+          </div>
+          <span className="readout-status">
+            <span className={`status-dot ${component.available ? '' : 'is-warning'}`} />
+            {component.available ? 'Sélectionnable' : 'Fiche pédagogique'}
+          </span>
+        </div>
+      ) : null}
     </div>
   )
 }

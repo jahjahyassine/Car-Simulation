@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { Wrench, AlertTriangle, CheckCircle2 } from 'lucide-react'
+import { RotateCcw, Wrench } from 'lucide-react'
 import { SCENARIOS } from '../data/scenarios'
 import { useMaintenanceStore } from '../state/useMaintenanceStore'
 import { useAssemblyStore } from '../state/useAssemblyStore'
@@ -204,6 +204,3 @@ function SectionTitle({ children }) {
 function engineCurrentStep(session) {
   return session.scenario.steps[session.currentStep] ?? null
 }
-// avoid name clash with engine import
-import * as engine from '../modules/maintenance/engine'
-import { RotateCcw } from 'lucide-react'

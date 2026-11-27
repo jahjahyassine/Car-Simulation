@@ -34,9 +34,16 @@ export function LeftExplorer() {
   const selectComponent = useAppStore((state) => state.selectComponent)
   const setHovered = useAppStore((state) => state.setHovered)
   const closeMobilePanels = useAppStore((state) => state.closeMobilePanels)
+  const setLeftOpen = useAppStore((state) => state.setLeftOpen)
   const mobileLeft = useAppStore((state) => state.mobileLeft)
+  const leftOpen = useAppStore((state) => state.leftOpen)
 
   const availableCount = COMPONENTS.filter((component) => component.available).length
+
+  const handleClose = () => {
+    setLeftOpen(false)
+    closeMobilePanels()
+  }
   const normalisedQuery = normalise(query.trim())
 
   const filteredGroups = useMemo(() => {
@@ -80,21 +87,21 @@ export function LeftExplorer() {
 
   return (
     <aside
-      className={`sidebar sidebar-left ${mobileLeft ? 'is-open' : ''}`}
+      className={`sidebar sidebar-left ${leftOpen ? 'is-desktop-open' : ''} ${mobileLeft ? 'is-open' : ''}`}
       aria-label="Explorateur de composants"
     >
       <div className="panel-heading explorer-heading">
         <div>
-          <span className="panel-kicker">Explorateur</span>
+          <span className="panel-kicker">Bibliothèque</span>
           <h2>Composants</h2>
         </div>
         <button
           type="button"
-          className="icon-button panel-close mobile-only"
-          onClick={closeMobilePanels}
+          className="icon-button panel-close"
+          onClick={handleClose}
           aria-label="Fermer l’explorateur"
         >
-          <X size={18} />
+          <X size={17} />
         </button>
       </div>
 
@@ -106,7 +113,7 @@ export function LeftExplorer() {
           className={`explorer-tab ${view === 'components' ? 'is-active' : ''}`}
           onClick={() => setView('components')}
         >
-          Composants
+          Pièces
         </button>
         <button
           type="button"

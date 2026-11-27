@@ -85,14 +85,22 @@ export function Viewer() {
             </div>
           }
         >
-          <Suspense fallback={null}>
-            <StudioEnvironment />
-            <StudioFloor />
-            <DrivingRoad />
-            <CarModel onRegistry={handleRegistry} />
-            <AnnotationLayer />
-            <LightRig />
-          </Suspense>
+          {/*
+            The Canvas owns an internal error boundary, so a load failure
+            inside the scene would otherwise leave the loading overlay
+            spinning forever. This inner boundary reports the failure to the
+            app store, which switches the overlay to its error state.
+          */}
+          <ErrorBoundary onError={handleError} fallback={null}>
+            <Suspense fallback={null}>
+              <StudioEnvironment />
+              <StudioFloor />
+              <DrivingRoad />
+              <CarModel onRegistry={handleRegistry} />
+              <AnnotationLayer />
+              <LightRig />
+            </Suspense>
+          </ErrorBoundary>
           <CameraRig registry={registry} />
         </Canvas>
       </ErrorBoundary>

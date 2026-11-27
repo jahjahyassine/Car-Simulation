@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
 import { Play, Pause, SkipBack, SkipForward, RotateCcw, Wrench } from 'lucide-react'
+import * as THREE from 'three'
 import { PARTS, SYSTEMS } from '../modules/assembly'
+import { eventBus } from '../core/EventBus'
 import * as graph from '../modules/assembly/dependencyGraph'
 import * as controller from '../modules/assembly/disassemblyController'
 import { useAssemblyStore } from '../state/useAssemblyStore'
@@ -58,7 +60,7 @@ export function DisassemblyPanel() {
       setMessage("Échec de la mise à jour de l'état.")
       return false
     }
-    eventBusSafe.emit('part:removed', { id })
+    eventBus.emit('part:removed', { id })
     return true
   }
 
@@ -305,12 +307,3 @@ export function DisassemblyPanel() {
 function SectionTitle({ children }) {
   return <h4 className="detail-section-title">{children}</h4>
 }
-
-// helper to check base capture without importing three internals
-function controllerBaseHas(node) {
-  return Boolean(node.userData.auto3dSystemBase)
-}
-
-// Avoid require() in browser bundle: import THREE at top instead.
-import * as THREE from 'three'
-import { eventBus as eventBusSafe } from '../core/EventBus'

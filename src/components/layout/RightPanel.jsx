@@ -3,6 +3,7 @@ import {
   ArrowUpRight,
   BookOpen,
   Check,
+  ChevronDown,
   ChevronRight,
   Crosshair,
   Eye,
@@ -11,8 +12,6 @@ import {
   Layers,
   Lightbulb,
   MapPin,
-  Move3D,
-  PanelLeft,
   RotateCcw,
   Ruler,
   Settings2,
@@ -26,11 +25,7 @@ import {
   COMPONENTS,
   MODEL_SUMMARY,
 } from '../../data/components'
-import {
-  ENVIRONMENTS,
-  PAINTS,
-  RIM_COLOURS,
-} from '../../data/config'
+import { ENVIRONMENTS, PAINTS, RIM_COLOURS } from '../../data/config'
 import { useAppStore } from '../../store/useAppStore'
 import { ComponentIcon } from '../common/ComponentIcon'
 import { Switch } from '../common/Switch'
@@ -48,11 +43,6 @@ const decimalFormatter = new Intl.NumberFormat('fr-FR', {
 
 function formatNumber(value) {
   return value === null || value === undefined ? '—' : numberFormatter.format(value)
-}
-
-function formatTriangles(value) {
-  if (!value) return '—'
-  return numberFormatter.format(value)
 }
 
 function formatDimensions(dimensions) {
@@ -85,43 +75,51 @@ function OverviewContent() {
     if (window.matchMedia('(max-width: 1290px)').matches) openMobileLeft()
   }
 
-  const showInfoOnly = (id) => {
-    selectComponent(id)
-  }
+  const showInfoOnly = (id) => selectComponent(id)
 
   return (
     <div className="panel-content overview-content">
       <div className="overview-hero">
-        <span className="overline">
-          <span className="status-dot" /> Étude 3D interactive
-        </span>
+        <span className="panel-eyebrow">Porsche 992 GT3 R</span>
         <h3>
-          Chaque pièce
+          L’architecture
           <br />
-          <span>raconte une fonction.</span>
+          <span>de la performance.</span>
         </h3>
         <p>
-          Explorez la Porsche 992 GT3 R à l’échelle du fichier 3D. Chaque composant
-          réellement modélisé est sélectionnable, isolable et documenté en français.
+          Un modèle 3D local, explorable dans ses moindres détails documentés.
+          Sélectionnez une pièce pour comprendre sa fonction, sa place et sa
+          représentation réelle dans le fichier.
         </p>
       </div>
 
-      <div className="stat-grid" aria-label="Statistiques du modèle">
-        <div className="stat-card">
-          <span className="stat-value">{formatNumber(modelStats?.meshes)}</span>
-          <span className="stat-label">Maillages</span>
+      <div className="overview-actions">
+        <button type="button" className="primary-button" onClick={startExploring}>
+          Explorer les {availableCount} composants
+          <ArrowUpRight size={16} />
+        </button>
+        <button type="button" className="secondary-button" onClick={() => setMode('config')}>
+          <Settings2 size={15} />
+          Configurer la voiture
+        </button>
+      </div>
+
+      <div className="stat-ledger" aria-label="Statistiques du modèle">
+        <div>
+          <span>Maillages</span>
+          <strong>{formatNumber(modelStats?.meshes)}</strong>
         </div>
-        <div className="stat-card">
-          <span className="stat-value">{formatTriangles(modelStats?.triangles)}</span>
-          <span className="stat-label">Triangles</span>
+        <div>
+          <span>Triangles</span>
+          <strong>{formatNumber(modelStats?.triangles)}</strong>
         </div>
-        <div className="stat-card">
-          <span className="stat-value">{formatNumber(modelStats?.materials)}</span>
-          <span className="stat-label">Matériaux</span>
+        <div>
+          <span>Matériaux</span>
+          <strong>{formatNumber(modelStats?.materials)}</strong>
         </div>
-        <div className="stat-card">
-          <span className="stat-value">{formatNumber(modelStats?.textures)}</span>
-          <span className="stat-label">Textures</span>
+        <div>
+          <span>Textures</span>
+          <strong>{formatNumber(modelStats?.textures)}</strong>
         </div>
       </div>
 
@@ -134,22 +132,14 @@ function OverviewContent() {
         <span className="dimension-note">L × l × H</span>
       </div>
 
-      <div className="overview-actions">
-        <button type="button" className="primary-button" onClick={startExploring}>
-          Explorer les {availableCount} composants
-          <ArrowUpRight size={16} />
-        </button>
-        <span className="action-note">Survol, sélection et vue éclatée</span>
-      </div>
-
-      <div className="info-callout info-callout-warning">
-        <TriangleAlert size={17} aria-hidden="true" />
+      <div className="info-callout info-callout-neutral">
+        <Info size={17} aria-hidden="true" />
         <div>
           <strong>Ce que le fichier ne contient pas</strong>
           <p>
             Aucun moteur, aucune transmission et aucun bras de suspension ne sont
-            modélisés. Ces fiches restent accessibles comme contenu pédagogique, mais
-            ne sélectionnent aucune fausse géométrie.
+            modélisés. Ces fiches restent accessibles comme contenu pédagogique, sans
+            sélectionner une géométrie fictive.
           </p>
           <div className="inline-links">
             <button type="button" onClick={() => showInfoOnly('moteur')}>
@@ -165,23 +155,29 @@ function OverviewContent() {
         </div>
       </div>
 
-      <div className="overview-section">
-        <SectionTitle>Comment explorer</SectionTitle>
-        <div className="guide-grid">
-          <div className="guide-step">
-            <span className="guide-number">01</span>
-            <span>Survolez une pièce dans la scène ou la liste pour l’identifier.</span>
-          </div>
-          <div className="guide-step">
-            <span className="guide-number">02</span>
-            <span>Cliquez pour ouvrir sa fiche technique et la mettre en évidence.</span>
-          </div>
-          <div className="guide-step">
-            <span className="guide-number">03</span>
-            <span>Écartez la structure avec le curseur d’éclatement.</span>
-          </div>
-        </div>
-      </div>
+      <details className="panel-disclosure">
+        <summary>
+          Comment explorer le modèle
+          <ChevronDown size={15} aria-hidden="true" />
+        </summary>
+        <ol className="guide-list">
+          <li>
+            <span>01</span>
+            Faites glisser la scène pour tourner autour du véhicule. Utilisez la
+            molette ou le pincement pour zoomer.
+          </li>
+          <li>
+            <span>02</span>
+            Survolez une pièce puis cliquez pour ouvrir sa fiche et la mettre en
+            évidence.
+          </li>
+          <li>
+            <span>03</span>
+            Utilisez le dock inférieur pour changer de vue, écarter la structure ou
+            révéler l’habitacle.
+          </li>
+        </ol>
+      </details>
 
       <div className="attribution-card">
         <span className="panel-kicker">Crédits du modèle</span>
@@ -208,15 +204,21 @@ function OverviewContent() {
 
 function ExploreContent() {
   const openMobileLeft = useAppStore((state) => state.openMobileLeft)
+  const setLeftOpen = useAppStore((state) => state.setLeftOpen)
   const modelStats = useAppStore((state) => state.modelStats)
   const availableCount = COMPONENTS.filter((component) => component.available).length
+
+  const openExplorer = () => {
+    if (window.matchMedia('(max-width: 1290px)').matches) openMobileLeft()
+    else setLeftOpen(true)
+  }
 
   return (
     <div className="panel-content explore-content">
       <div className="large-panel-icon">
-        <Crosshair size={26} />
+        <Crosshair size={23} />
       </div>
-      <span className="overline">Mode exploration</span>
+      <span className="panel-eyebrow">Mode exploration</span>
       <h3>La scène est prête.</h3>
       <p>
         Survolez le véhicule, puis cliquez sur une pièce pour révéler sa fonction, sa
@@ -227,37 +229,33 @@ function ExploreContent() {
         <div className="prompt-line">
           <span className="prompt-index">01</span>
           <span>Survoler</span>
-          <span className="prompt-hint">mise en évidence rouge</span>
+          <span className="prompt-hint">pièce identifiée</span>
         </div>
         <div className="prompt-line">
           <span className="prompt-index">02</span>
           <span>Cliquer</span>
-          <span className="prompt-hint">fiche + caméra</span>
+          <span className="prompt-hint">fiche + cadrage</span>
         </div>
         <div className="prompt-line">
           <span className="prompt-index">03</span>
-          <span>Isoler</span>
+          <span>Écarter</span>
           <span className="prompt-hint">éclaté ou transparence</span>
         </div>
       </div>
 
-      <button
-        type="button"
-        className="secondary-button full-button"
-        onClick={openMobileLeft}
-      >
-        <PanelLeft size={16} />
-        Ouvrir l’explorateur
+      <button type="button" className="primary-button full-button" onClick={openExplorer}>
+        Ouvrir la bibliothèque
+        <ChevronRight size={16} />
       </button>
 
       <div className="mini-stats-row">
-        <span>{availableCount} composants cartographiés</span>
+        <span>{availableCount} pièces sélectionnables</span>
         <span className="summary-dot" />
         <span>{formatNumber(modelStats?.meshes)} maillages</span>
       </div>
 
       <p className="subtle-note">
-        Astuce : appuyez sur <kbd>Échap</kbd> pour désélectionner la pièce active.
+        Touche <kbd>Échap</kbd> pour désélectionner la pièce active.
       </p>
     </div>
   )
@@ -274,9 +272,9 @@ function ExplodedContent() {
   return (
     <div className="panel-content exploded-content">
       <div className="large-panel-icon exploded-icon">
-        <Layers size={26} />
+        <Layers size={23} />
       </div>
-      <span className="overline">Anatomie de la structure</span>
+      <span className="panel-eyebrow">Anatomie de la structure</span>
       <h3>Une lecture en profondeur.</h3>
       <p>
         Les groupes réellement présents dans le fichier sont écartés depuis leur
@@ -289,7 +287,7 @@ function ExplodedContent() {
           <span className="panel-kicker">Écartement actuel</span>
           <strong>{percent}%</strong>
         </div>
-        <Layers size={24} aria-hidden="true" />
+        <Layers size={22} aria-hidden="true" />
       </div>
 
       <div className="explode-presets" aria-label="Préréglages de vue éclatée">
@@ -305,6 +303,17 @@ function ExplodedContent() {
         ))}
       </div>
 
+      {percent > 0 ? (
+        <button
+          type="button"
+          className="secondary-button full-button"
+          onClick={() => setExplosion(0)}
+        >
+          <RotateCcw size={15} />
+          Réassembler le véhicule
+        </button>
+      ) : null}
+
       <SectionTitle>Groupes mis en mouvement</SectionTitle>
       <ul className="explode-list">
         <li>Roues, jantes et disques</li>
@@ -315,22 +324,26 @@ function ExplodedContent() {
         <li>Châssis Kevlar, radiateur et échappement</li>
       </ul>
 
-      <div className="info-callout">
+      <div className="info-callout info-callout-neutral">
         <Info size={17} aria-hidden="true" />
         <div>
           <strong>Une vue fidèle à la hiérarchie</strong>
           <p>
-            Certains organes internes ne sont pas modélisés. La vue éclatée ne crée donc
-            pas de pièces fictives pour combler les manques.
+            Certains organes internes ne sont pas modélisés. La vue éclatée ne crée
+            donc pas de pièces fictives pour combler les manques.
           </p>
-          <button type="button" className="inline-action" onClick={() => selectComponent('moteur')}>
+          <button
+            type="button"
+            className="inline-action"
+            onClick={() => selectComponent('moteur')}
+          >
             Comprendre le cas du moteur <ChevronRight size={12} />
           </button>
         </div>
       </div>
 
       <p className="subtle-note">
-        Le curseur complet se trouve dans la barre de contrôle, en bas de la scène.
+        Le curseur continu reste accessible dans le dock, sous la scène.
       </p>
     </div>
   )
@@ -339,14 +352,13 @@ function ExplodedContent() {
 function PaintSelector() {
   const paintId = useAppStore((state) => state.paintId)
   const setPaint = useAppStore((state) => state.setPaint)
+  const activePaint = PAINTS.find((paint) => paint.id === paintId)
 
   return (
     <section className="config-section">
       <div className="config-section-head">
-        <SectionTitle>Peinture de carrosserie</SectionTitle>
-        <span className="config-value">
-          {PAINTS.find((paint) => paint.id === paintId)?.name}
-        </span>
+        <SectionTitle>Peinture</SectionTitle>
+        <span className="config-value">{activePaint?.name}</span>
       </div>
       <div className="swatch-grid swatch-grid-paint">
         {PAINTS.map((paint) => (
@@ -356,6 +368,7 @@ function PaintSelector() {
             className={`paint-swatch ${paint.id === paintId ? 'is-active' : ''}`}
             onClick={() => setPaint(paint.id)}
             aria-pressed={paint.id === paintId}
+            title={paint.name}
           >
             <span
               className="paint-chip"
@@ -380,7 +393,7 @@ function RimSelector() {
   return (
     <section className="config-section">
       <div className="config-section-head">
-        <SectionTitle>Finition des jantes</SectionTitle>
+        <SectionTitle>Jantes</SectionTitle>
         <span className="config-value">{activeRim?.name}</span>
       </div>
       <div className="rim-row" role="group" aria-label="Couleur des jantes">
@@ -408,7 +421,7 @@ function EnvironmentSelector() {
 
   return (
     <section className="config-section">
-      <SectionTitle>Environnement lumineux</SectionTitle>
+      <SectionTitle>Ambiance lumineuse</SectionTitle>
       <div className="environment-list">
         {ENVIRONMENTS.map((environment) => (
           <button
@@ -453,11 +466,11 @@ function LightingControls() {
       <div className="setting-list">
         <div className="setting-row">
           <span className="setting-icon">
-            <Lightbulb size={17} />
+            <Lightbulb size={16} />
           </span>
           <span className="setting-copy">
             <strong>Phares avant</strong>
-            <small>Matériaux émissifs + deux projecteurs</small>
+            <small>Matériaux émissifs et projecteurs</small>
           </span>
           <Switch
             checked={headlights}
@@ -467,7 +480,7 @@ function LightingControls() {
         </div>
         <div className="setting-row">
           <span className="setting-icon">
-            <LampCeiling size={17} />
+            <LampCeiling size={16} />
           </span>
           <span className="setting-copy">
             <strong>Feux arrière</strong>
@@ -490,8 +503,8 @@ function ConfigContent() {
   return (
     <div className="panel-content config-content">
       <div className="config-intro">
-        <span className="overline">
-          <Settings2 size={13} /> Configuration
+        <span className="panel-eyebrow">
+          <Settings2 size={13} /> Atelier de personnalisation
         </span>
         <h3>Composez votre spécification.</h3>
         <p>
@@ -511,8 +524,8 @@ function ConfigContent() {
           Réinitialiser la configuration
         </button>
         <p className="subtle-note">
-          La transparence de la carrosserie et les animations restent accessibles dans
-          la barre de contrôle.
+          La transparence, les animations et la vue éclatée restent disponibles dans le
+          dock sous la scène.
         </p>
       </div>
     </div>
@@ -531,18 +544,12 @@ function ComponentDetails({ component }) {
 
   return (
     <div className="panel-content component-details" key={component.id}>
-      <div className="component-eyebrow">
-        <span>{category?.label}</span>
-        <ChevronRight size={12} />
-        <span>Fiche {component.id.toUpperCase()}</span>
-      </div>
-
-      <div className="component-title-row">
+      <div className="component-summary">
         <span className={`component-hero-icon ${component.available ? '' : 'is-info-only'}`}>
-          <ComponentIcon name={component.icon} size={25} />
+          <ComponentIcon name={component.icon} size={23} />
         </span>
         <div>
-          <h3>{component.name}</h3>
+          <span className="component-category">{category?.label}</span>
           <p>{component.tagline}</p>
         </div>
       </div>
@@ -555,10 +562,10 @@ function ComponentDetails({ component }) {
       </div>
 
       {!component.available ? (
-        <div className="info-callout info-callout-warning">
+        <div className="info-callout info-callout-neutral">
           <TriangleAlert size={17} aria-hidden="true" />
           <div>
-            <strong>Aucune géométrie dans ce GLB</strong>
+            <strong>Aucune géométrie dans ce fichier</strong>
             <p>
               Cette fiche est exclusivement pédagogique. AUTO3D ne fabrique pas de pièce
               et ne sélectionne aucun maillage pour ce composant.
@@ -580,7 +587,8 @@ function ComponentDetails({ component }) {
             Cadrer la pièce
           </button>
         ) : null}
-        {hasGeometry && ['habitacle', 'sieges', 'volant', 'ecrans', 'arceau', 'harnais'].includes(component.id) ? (
+        {hasGeometry &&
+        ['habitacle', 'sieges', 'volant', 'ecrans', 'arceau', 'harnais'].includes(component.id) ? (
           <button
             type="button"
             className="secondary-button compact-button"
@@ -591,17 +599,18 @@ function ComponentDetails({ component }) {
             {transparency ? 'Masquer la transparence' : 'Voir par transparence'}
           </button>
         ) : null}
-        {hasGeometry ? (
-          <div className="component-metrics">
-            <span>
-              <strong>{formatNumber(componentStats.meshes)}</strong> maillages
-            </span>
-            <span>
-              <strong>{formatNumber(componentStats.triangles)}</strong> triangles
-            </span>
-          </div>
-        ) : null}
       </div>
+
+      {hasGeometry ? (
+        <div className="component-metrics">
+          <span>
+            <strong>{formatNumber(componentStats.meshes)}</strong> maillages
+          </span>
+          <span>
+            <strong>{formatNumber(componentStats.triangles)}</strong> triangles
+          </span>
+        </div>
+      ) : null}
 
       <div className="detail-block">
         <SectionTitle>Fonction</SectionTitle>
@@ -617,8 +626,11 @@ function ComponentDetails({ component }) {
       </div>
 
       {component.technical?.length ? (
-        <div className="detail-block">
-          <SectionTitle>Repères techniques</SectionTitle>
+        <details className="panel-disclosure detail-disclosure">
+          <summary>
+            Repères techniques
+            <ChevronDown size={15} aria-hidden="true" />
+          </summary>
           <dl className="technical-list">
             {component.technical.map(([label, value]) => (
               <div key={label}>
@@ -627,13 +639,16 @@ function ComponentDetails({ component }) {
               </div>
             ))}
           </dl>
-        </div>
+        </details>
       ) : null}
 
-      <div className={`geometry-note ${component.available ? '' : 'is-info-only'}`}>
-        <SectionTitle>Dans le fichier 3D</SectionTitle>
-        <p>{component.geometryNote}</p>
-      </div>
+      <details className="panel-disclosure detail-disclosure" open>
+        <summary>
+          Dans le fichier 3D
+          <ChevronDown size={15} aria-hidden="true" />
+        </summary>
+        <p className="geometry-note">{component.geometryNote}</p>
+      </details>
 
       {component.didYouKnow ? (
         <div className="did-you-know">
@@ -659,8 +674,9 @@ export function RightPanel() {
   const selectedId = useAppStore((state) => state.selectedId)
   const mode = useAppStore((state) => state.mode)
   const mobileRight = useAppStore((state) => state.mobileRight)
+  const rightOpen = useAppStore((state) => state.rightOpen)
+  const setRightOpen = useAppStore((state) => state.setRightOpen)
   const closeMobilePanels = useAppStore((state) => state.closeMobilePanels)
-  const clearSelection = useAppStore((state) => state.clearSelection)
   const scrollRef = useRef(null)
 
   const selectedComponent = selectedId ? COMPONENT_BY_ID[selectedId] : null
@@ -668,28 +684,33 @@ export function RightPanel() {
   const heading = useMemo(() => {
     if (selectedComponent) {
       return {
-        kicker: 'Détail du composant',
-        title: 'Fiche technique',
+        kicker: CATEGORY_BY_ID[selectedComponent.category]?.label ?? 'Composant',
+        title: selectedComponent.name,
       }
     }
     if (mode === 'config') return { kicker: 'Atelier', title: 'Configuration' }
-    if (mode === 'exploded') return { kicker: 'Vue éclatée', title: 'Anatomie 3D' }
+    if (mode === 'exploded') return { kicker: 'Anatomie', title: 'Vue éclatée' }
     if (mode === 'disassembly') return { kicker: 'Atelier', title: 'Démontage' }
-    if (mode === 'systems') return { kicker: 'Vue', title: 'Systèmes / Couches' }
-    if (mode === 'education') return { kicker: 'Apprentissage', title: 'Éducation' }
+    if (mode === 'systems') return { kicker: 'Analyse', title: 'Systèmes' }
+    if (mode === 'education') return { kicker: 'Pédagogie', title: 'Apprendre' }
     if (mode === 'maintenance') return { kicker: 'Atelier', title: 'Maintenance' }
-    if (mode === 'drawing') return { kicker: 'Dessin', title: 'Dessin 2D' }
+    if (mode === 'drawing') return { kicker: 'Production', title: 'Dessin 2D' }
     if (mode === 'explore') return { kicker: 'Guide', title: 'Explorer' }
-    return { kicker: 'Le projet', title: 'Vue d’ensemble' }
+    return { kicker: 'Le projet', title: 'À propos du modèle' }
   }, [mode, selectedComponent])
 
   useEffect(() => {
-    scrollRef.current?.scrollTo({ top: 0, behavior: 'smooth' })
+    scrollRef.current?.scrollTo({ top: 0 })
   }, [selectedId, mode])
+
+  const handleClose = () => {
+    setRightOpen(false)
+    closeMobilePanels()
+  }
 
   return (
     <aside
-      className={`sidebar sidebar-right ${mobileRight ? 'is-open' : ''}`}
+      className={`sidebar sidebar-right ${rightOpen ? 'is-desktop-open' : ''} ${mobileRight ? 'is-open' : ''}`}
       aria-label="Panneau d’informations et de configuration"
     >
       <div className="panel-heading">
@@ -698,23 +719,13 @@ export function RightPanel() {
           <h2>{heading.title}</h2>
         </div>
         <div className="panel-heading-actions">
-          {selectedComponent ? (
-            <button
-              type="button"
-              className="icon-button desktop-only"
-              onClick={clearSelection}
-              aria-label="Fermer la fiche du composant"
-            >
-              <X size={17} />
-            </button>
-          ) : null}
           <button
             type="button"
-            className="icon-button mobile-only"
-            onClick={closeMobilePanels}
+            className="icon-button panel-close"
+            onClick={handleClose}
             aria-label="Fermer le panneau"
           >
-            <X size={18} />
+            <X size={17} />
           </button>
         </div>
       </div>
@@ -745,10 +756,9 @@ export function RightPanel() {
 
       <div className="panel-statusbar">
         <span className="status-dot" />
-        <span>WebGL · temps réel</span>
+        <span>WebGL temps réel</span>
         <span className="statusbar-spacer" />
-        <Move3D size={13} />
-        <span>Vue orbitale</span>
+        <span>{formatNumber(COMPONENTS.length)} fiches</span>
       </div>
     </aside>
   )

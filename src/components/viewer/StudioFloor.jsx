@@ -59,6 +59,7 @@ function makeLightPool(accent) {
 
 export function StudioFloor() {
   const environment = useEnvironmentData()
+  const isLight = environment.scheme === 'light'
   const lightPool = useMemo(() => makeLightPool(environment.accent), [environment.accent])
   const softShadow = useMemo(() => makeSoftShadow(), [])
 
@@ -70,28 +71,37 @@ export function StudioFloor() {
       <mesh rotation-x={-Math.PI / 2} position={[0, -0.024, 0]}>
         <circleGeometry args={[30, 96]} />
         <meshStandardMaterial
-          color="#191c22"
-          metalness={0.28}
-          roughness={0.7}
-          envMapIntensity={0.6}
+          color={environment.floorOuter ?? environment.floor}
+          metalness={isLight ? 0.08 : 0.28}
+          roughness={isLight ? 0.86 : 0.7}
+          envMapIntensity={isLight ? 0.5 : 0.6}
         />
       </mesh>
 
       <mesh rotation-x={-Math.PI / 2} position={[0, -0.012, 0]}>
         <circleGeometry args={[16, 96]} />
-        <MeshReflectorMaterial
-          resolution={512}
-          blur={[240, 70]}
-          mixBlur={1.4}
-          mixStrength={4.2}
-          mirror={0.62}
-          roughness={0.58}
-          metalness={0.42}
-          depthScale={1.15}
-          minDepthThreshold={0.35}
-          maxDepthThreshold={1.5}
-          color={environment.floor}
-        />
+        {isLight ? (
+          <meshStandardMaterial
+            color={environment.floor}
+            metalness={0.04}
+            roughness={0.82}
+            envMapIntensity={0.55}
+          />
+        ) : (
+          <MeshReflectorMaterial
+            resolution={512}
+            blur={[240, 70]}
+            mixBlur={1.4}
+            mixStrength={4.2}
+            mirror={0.62}
+            roughness={0.58}
+            metalness={0.42}
+            depthScale={1.15}
+            minDepthThreshold={0.35}
+            maxDepthThreshold={1.5}
+            color={environment.floor}
+          />
+        )}
       </mesh>
 
       <mesh rotation-x={-Math.PI / 2} position={[0, 0.0015, 0]}>
@@ -99,7 +109,7 @@ export function StudioFloor() {
         <meshBasicMaterial
           map={lightPool}
           transparent
-          opacity={0.52}
+          opacity={isLight ? 0.24 : 0.52}
           blending={THREE.AdditiveBlending}
           depthWrite={false}
           toneMapped={false}
@@ -115,7 +125,7 @@ export function StudioFloor() {
         <meshBasicMaterial
           map={softShadow}
           transparent
-          opacity={0.9}
+          opacity={isLight ? 0.46 : 0.9}
           depthWrite={false}
           toneMapped={false}
         />
@@ -126,7 +136,7 @@ export function StudioFloor() {
         <meshBasicMaterial
           color={environment.rim}
           transparent
-          opacity={0.3}
+          opacity={isLight ? 0.24 : 0.3}
           toneMapped={false}
           depthWrite={false}
         />
@@ -137,7 +147,7 @@ export function StudioFloor() {
         <meshBasicMaterial
           color={environment.accent}
           transparent
-          opacity={0.05}
+          opacity={isLight ? 0.08 : 0.05}
           toneMapped={false}
           depthWrite={false}
         />
@@ -146,9 +156,9 @@ export function StudioFloor() {
       <ContactShadows
         key={environment.id}
         position={[0, 0.004, 0]}
-        opacity={environment.id === 'night' ? 0.8 : 0.7}
+        opacity={isLight ? 0.46 : environment.id === 'night' ? 0.8 : 0.7}
         scale={6.4}
-        blur={2.4}
+        blur={isLight ? 3 : 2.4}
         far={2.1}
         resolution={512}
         frames={1}

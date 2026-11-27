@@ -30,9 +30,13 @@ export default function App() {
 
       if (event.key === 'Escape') {
         const state = useAppStore.getState()
+        // A single Escape should dismiss the sheet and its selection together.
+        // selectComponent marks the right sheet open even on desktop, so
+        // checking panels first used to swallow the first keypress.
         if (state.mobileLeft || state.mobileRight) {
           state.closeMobilePanels()
-        } else if (state.selectedId) {
+        }
+        if (state.selectedId) {
           state.clearSelection()
         }
         return
@@ -42,12 +46,12 @@ export default function App() {
         event.preventDefault()
         if (window.matchMedia('(max-width: 1290px)').matches) {
           openMobileLeft()
-          window.setTimeout(() => {
-            document.querySelector('[data-explorer-search]')?.focus()
-          }, 120)
         } else {
-          document.querySelector('[data-explorer-search]')?.focus()
+          useAppStore.getState().setLeftOpen(true)
         }
+        window.setTimeout(() => {
+          document.querySelector('[data-explorer-search]')?.focus()
+        }, 160)
       }
     }
 
@@ -86,8 +90,10 @@ export default function App() {
       <main className="workspace">
         <LeftExplorer />
         <section className="stage-shell" id="stage" aria-label="Scène 3D interactive">
-          {mode === 'factory' ? <FactoryViewer /> : <Viewer />}
-          {mode !== 'factory' ? <StageHud /> : null}
+          <div className="stage-viewport">
+            {mode === 'factory' ? <FactoryViewer /> : <Viewer />}
+            {mode !== 'factory' ? <StageHud /> : null}
+          </div>
           {mode !== 'factory' ? <BottomBar /> : null}
         </section>
         <RightPanel />
