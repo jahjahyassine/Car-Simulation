@@ -10,5 +10,6 @@ import App from './App'
 import './styles/global.css'
 import './styles/panels.css'
 import './styles/responsive.css'
+import './styles/upload.css'
 
 createRoot(document.getElementById('root')).render(<App />)

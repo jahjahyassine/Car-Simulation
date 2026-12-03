@@ -7,6 +7,7 @@ const numberFormatter = new Intl.NumberFormat('fr-FR')
 export function StageHud() {
   const hoveredId = useAppStore((state) => state.hoveredId)
   const selectedId = useAppStore((state) => state.selectedId)
+  const isolationId = useAppStore((state) => state.isolationId)
   const modelStats = useAppStore((state) => state.modelStats)
   const mode = useAppStore((state) => state.mode)
 
@@ -18,6 +19,11 @@ export function StageHud() {
 
   const component = readout?.component
   const category = component ? CATEGORY_BY_ID[component.category] : null
+  const isolatedStats =
+    isolationId && isolationId === selectedId
+      ? modelStats?.componentStats?.[isolationId]
+      : null
+  const isIsolated = Boolean(isolatedStats?.meshes)
   const showCaption = mode === 'overview' || mode === 'explore'
 
   return (
@@ -63,9 +69,21 @@ export function StageHud() {
             </div>
           </div>
           <span className="readout-status">
-            <span className={`status-dot ${component.available ? '' : 'is-warning'}`} />
-            {component.available ? 'Sélectionnable' : 'Fiche pédagogique'}
+            <span
+              className={`status-dot ${isIsolated ? 'is-isolated' : component.available ? '' : 'is-warning'}`}
+            />
+            {isIsolated
+              ? 'Vue isolée'
+              : component.available
+                ? 'Sélectionnable'
+                : 'Fiche pédagogique'}
           </span>
+          {isIsolated ? (
+            <span className="readout-isolation" data-testid="isolation-badge">
+              {numberFormatter.format(isolatedStats.meshes)} maillages ·{' '}
+              {numberFormatter.format(isolatedStats.triangles)} triangles visibles
+            </span>
+          ) : null}
         </div>
       ) : null}
     </div>

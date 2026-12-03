@@ -7,6 +7,7 @@ import {
   ChevronRight,
   Crosshair,
   Eye,
+  EyeOff,
   Info,
   LampCeiling,
   Layers,
@@ -34,6 +35,7 @@ import { LayersPanel } from '../../ui/LayersPanel'
 import { EducationPanel } from '../../ui/EducationPanel'
 import { MaintenancePanel } from '../../ui/MaintenancePanel'
 import { Drawing2DPanel } from '../../ui/Drawing2DPanel'
+import { UploadPanel } from '../../ui/UploadPanel'
 
 const numberFormatter = new Intl.NumberFormat('fr-FR')
 const decimalFormatter = new Intl.NumberFormat('fr-FR', {
@@ -535,12 +537,15 @@ function ConfigContent() {
 function ComponentDetails({ component }) {
   const clearSelection = useAppStore((state) => state.clearSelection)
   const focusComponent = useAppStore((state) => state.focusComponent)
+  const isolationId = useAppStore((state) => state.isolationId)
+  const exitIsolation = useAppStore((state) => state.exitIsolation)
   const transparency = useAppStore((state) => state.transparency)
   const toggleTransparency = useAppStore((state) => state.toggleTransparency)
   const modelStats = useAppStore((state) => state.modelStats)
   const category = CATEGORY_BY_ID[component.category]
   const componentStats = modelStats?.componentStats?.[component.id]
   const hasGeometry = component.available && (componentStats?.meshes ?? 0) > 0
+  const isIsolated = hasGeometry && isolationId === component.id
 
   return (
     <div className="panel-content component-details" key={component.id}>
@@ -574,6 +579,20 @@ function ComponentDetails({ component }) {
         </div>
       ) : null}
 
+      {isIsolated ? (
+        <div className="info-callout info-callout-neutral" data-testid="isolation-callout">
+          <Crosshair size={17} aria-hidden="true" />
+          <div>
+            <strong>Vue isolée active</strong>
+            <p>
+              Seuls les {formatNumber(componentStats.meshes)} maillages réels de «{' '}
+              {component.name} » sont affichés. Le reste du véhicule est masqué pour
+              la présentation.
+            </p>
+          </div>
+        </div>
+      ) : null}
+
       <p className="component-description">{component.description}</p>
 
       <div className="component-actions">
@@ -584,7 +603,17 @@ function ComponentDetails({ component }) {
             onClick={() => focusComponent(component.id)}
           >
             <Crosshair size={15} />
-            Cadrer la pièce
+            {isIsolated ? 'Recadrer la pièce' : 'Isoler et cadrer'}
+          </button>
+        ) : null}
+        {isIsolated ? (
+          <button
+            type="button"
+            className="secondary-button compact-button"
+            onClick={exitIsolation}
+          >
+            <EyeOff size={15} />
+            Afficher le véhicule
           </button>
         ) : null}
         {hasGeometry &&
@@ -695,6 +724,7 @@ export function RightPanel() {
     if (mode === 'education') return { kicker: 'Pédagogie', title: 'Apprendre' }
     if (mode === 'maintenance') return { kicker: 'Atelier', title: 'Maintenance' }
     if (mode === 'drawing') return { kicker: 'Production', title: 'Dessin 2D' }
+    if (mode === 'upload') return { kicker: 'Vision → 3D', title: 'Image' }
     if (mode === 'explore') return { kicker: 'Guide', title: 'Explorer' }
     return { kicker: 'Le projet', title: 'À propos du modèle' }
   }, [mode, selectedComponent])
@@ -747,6 +777,8 @@ export function RightPanel() {
           <MaintenancePanel />
         ) : mode === 'drawing' ? (
           <Drawing2DPanel />
+        ) : mode === 'upload' ? (
+          <UploadPanel />
         ) : mode === 'explore' ? (
           <ExploreContent />
         ) : (

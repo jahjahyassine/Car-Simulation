@@ -7,6 +7,7 @@ import { StageHud } from './components/layout/StageHud'
 import { LoadingOverlay } from './components/layout/LoadingOverlay'
 import { Viewer } from './components/viewer/Viewer'
 import { FactoryViewer } from './components/viewer/FactoryViewer'
+import { GeneratedViewer } from './components/viewer/GeneratedViewer'
 import { useAppStore } from './store/useAppStore'
 import { modeController } from './core/ModeController'
 import { eventBus } from './core/EventBus'
@@ -91,10 +92,16 @@ export default function App() {
         <LeftExplorer />
         <section className="stage-shell" id="stage" aria-label="Scène 3D interactive">
           <div className="stage-viewport">
-            {mode === 'factory' ? <FactoryViewer /> : <Viewer />}
-            {mode !== 'factory' ? <StageHud /> : null}
+            {mode === 'upload' ? (
+              <GeneratedViewer />
+            ) : mode === 'factory' ? (
+              <FactoryViewer />
+            ) : (
+              <Viewer />
+            )}
+            {mode !== 'factory' && mode !== 'upload' ? <StageHud /> : null}
           </div>
-          {mode !== 'factory' ? <BottomBar /> : null}
+          {mode !== 'factory' && mode !== 'upload' ? <BottomBar /> : null}
         </section>
         <RightPanel />
         <div

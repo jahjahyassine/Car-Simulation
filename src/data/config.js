@@ -279,6 +279,14 @@ export const APP_MODES = [
     group: 'tools',
     description: 'Explorer un moteur quatre-cylindres généré',
   },
+  {
+    id: 'upload',
+    label: 'Image → 3D',
+    short: 'Image 3D',
+    index: '11',
+    group: 'tools',
+    description: 'Reconstruire un assemblage éclaté depuis un PNG',
+  },
 ]
 
 export const PRIMARY_MODES = APP_MODES.filter((mode) => mode.group === 'primary')

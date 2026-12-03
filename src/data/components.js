@@ -219,6 +219,33 @@ export const COMPONENTS = [
     patterns: [/TIRE_/i],
   },
   {
+    id: 'roues',
+    name: 'Roues',
+    category: 'exterior',
+    icon: 'wheel',
+    tagline: 'Jantes et pneus réunis pour une vue de présentation.',
+    description:
+      "Une roue assemble la jante, le pneu et les éléments de fixation. Cette fiche regroupe les maillages réels des quatre jantes et des quatre pneus afin de présenter l'ensemble roulant, sans créer de géométrie supplémentaire.",
+    function:
+      'Transmettre les efforts du véhicule au sol, guider le mouvement et absorber les irrégularités de la piste.',
+    location: 'Aux quatre coins du véhicule, autour des moyeux avant et arrière.',
+    technical: [
+      ['Regroupement', 'Cette fiche réunit deux familles déjà présentes : les jantes (_RIM_) et les pneus (TIRE_).'],
+      ['Dans le GLB', 'Huit maillages de roulage sont réellement identifiables, quatre jantes et quatre pneus.'],
+      ['Cinématique', 'Les jantes et les pneus tournent ensemble autour de leur axe tandis que les étriers restent fixes.'],
+    ],
+    geometryNote:
+      "Aucune pièce n'est fabriquée pour cette fiche : elle isole uniquement les maillages de jantes et de pneus déjà contenus dans le fichier 3D.",
+    keywords: 'roue roues wheel wheels jante pneu rim tire ensemble roulant',
+    available: true,
+    // Curated grouping only: raycasts keep resolving to the more specific
+    // Jantes / Pneus fiches, which have higher match priorities.
+    matchPriority: -3,
+    patterns: [/_RIM_/i, /TIRE_/i],
+    didYouKnow:
+      'Le mode isolé masque le reste du véhicule pour montrer uniquement les maillages réels de cette famille.',
+  },
+  {
     id: 'moteur',
     name: 'Moteur',
     category: 'powertrain',

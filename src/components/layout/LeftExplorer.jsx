@@ -8,6 +8,7 @@ import {
 import { useAppStore } from '../../store/useAppStore'
 import { ComponentIcon } from '../common/ComponentIcon'
 import { PartsTree } from '../../ui/PartsTree'
+import { GeneratedPartsExplorer } from '../../ui/GeneratedPartsExplorer'
 
 const NORMALIZE_MAP = {
   à: 'a', â: 'a', ä: 'a', é: 'e', è: 'e', ê: 'e', ë: 'e',
@@ -37,6 +38,7 @@ export function LeftExplorer() {
   const setLeftOpen = useAppStore((state) => state.setLeftOpen)
   const mobileLeft = useAppStore((state) => state.mobileLeft)
   const leftOpen = useAppStore((state) => state.leftOpen)
+  const mode = useAppStore((state) => state.mode)
 
   const availableCount = COMPONENTS.filter((component) => component.available).length
 
@@ -84,6 +86,8 @@ export function LeftExplorer() {
     selectComponent(component.id)
     setHovered(null)
   }
+
+  if (mode === 'upload') return <GeneratedPartsExplorer />
 
   return (
     <aside

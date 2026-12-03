@@ -16,6 +16,8 @@ export function Viewer() {
   const environment = useEnvironmentData()
   const [registry, setRegistry] = useState(null)
   const clearSelection = useAppStore((state) => state.clearSelection)
+  const isolationId = useAppStore((state) => state.isolationId)
+  const modelStats = useAppStore((state) => state.modelStats)
   const setAssetError = useAppStore((state) => state.setAssetError)
 
   const setModelRegistry = useAppStore((state) => state.setModelRegistry)
@@ -42,7 +44,19 @@ export function Viewer() {
   }, [])
 
   return (
-    <div className="viewer" style={{ backgroundImage: environment.gradient }}>
+    <div
+      className="viewer"
+      data-isolation={isolationId ?? ''}
+      data-isolated-meshes={
+        isolationId ? modelStats?.componentStats?.[isolationId]?.meshes ?? 0 : 0
+      }
+      data-isolation-active={
+        isolationId && (modelStats?.componentStats?.[isolationId]?.meshes ?? 0) > 0
+          ? 'true'
+          : 'false'
+      }
+      style={{ backgroundImage: environment.gradient }}
+    >
       <div className="viewer-noise" aria-hidden="true" />
       <ErrorBoundary
         onError={handleError}

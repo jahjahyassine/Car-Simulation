@@ -31,6 +31,7 @@ export function CarModel({ onRegistry }) {
   const setModelReady = useAppStore((state) => state.setModelReady)
   const setModelStats = useAppStore((state) => state.setModelStats)
   const selectedId = useAppStore((state) => state.selectedId)
+  const isolationId = useAppStore((state) => state.isolationId)
   const hoveredId = useAppStore((state) => state.hoveredId)
   const explosionTarget = useAppStore((state) => state.explosionTarget)
   const transparency = useAppStore((state) => state.transparency)
@@ -77,7 +78,11 @@ export function CarModel({ onRegistry }) {
 
   useEffect(() => {
     // Register all nodes for additive transform channels (base captured once).
-    registry.scene.traverse((o) => transformManager.register(o))
+    const registeredNodes = []
+    registry.scene.traverse((o) => {
+      transformManager.register(o)
+      registeredNodes.push(o)
+    })
     onRegistry?.(registry)
     setModelStats({
       ...registry.modelStats,
@@ -87,7 +92,10 @@ export function CarModel({ onRegistry }) {
     setModelReady(true)
     invalidate()
 
-    return () => onRegistry?.(null)
+    return () => {
+      for (const node of registeredNodes) transformManager.unregister(node)
+      onRegistry?.(null)
+    }
   }, [dimensions, invalidate, onRegistry, registry, setModelReady, setModelStats])
 
   useEffect(() => () => registry.dispose(), [registry])
@@ -98,6 +106,11 @@ export function CarModel({ onRegistry }) {
     registry.setHover(hoveredId)
     invalidate()
   }, [hoveredId, invalidate, registry, selectedId])
+
+  useEffect(() => {
+    registry.setIsolation(isolationId)
+    invalidate()
+  }, [invalidate, isolationId, registry])
 
   useEffect(() => {
     updatePaint(registry, paint)

@@ -14,6 +14,7 @@ export const useAppStore = create((set, get) => ({
   mode: 'overview',
   selectedId: null,
   hoveredId: null,
+  isolationId: null,
   componentFocusRequest: null,
 
   mobileLeft: false,
@@ -22,6 +23,13 @@ export const useAppStore = create((set, get) => ({
   rightOpen: false,
 
   assetError: null,
+
+  // Vision mode: an uploaded picture is converted into a parametric recipe.
+  uploadImage: null,
+  uploadRecipe: null,
+  uploadStatus: 'idle',
+  uploadError: null,
+  generatedStats: null,
 
   camera: initialCamera,
   autoRotate: false,
@@ -54,6 +62,7 @@ export const useAppStore = create((set, get) => ({
     const base = {
       mode,
       selectedId: null,
+      isolationId: null,
       mobileLeft: false,
       mobileRight: false,
     }
@@ -80,6 +89,16 @@ export const useAppStore = create((set, get) => ({
         explosionTarget: 0,
         leftOpen: true,
         rightOpen: false,
+      })
+      return
+    }
+
+    if (mode === 'upload') {
+      set({
+        ...base,
+        explosionTarget: 0,
+        leftOpen: true,
+        rightOpen: true,
       })
       return
     }
@@ -116,21 +135,36 @@ export const useAppStore = create((set, get) => ({
 
   selectComponent: (id) => {
     if (!id) {
-      set({ selectedId: null })
+      set({ selectedId: null, isolationId: null, componentFocusRequest: null })
       return
     }
     const state = get()
     set({
       selectedId: id,
       hoveredId: null,
-      mode: state.mode === 'exploded' ? 'exploded' : 'explore',
+      // A selection is now a presentation action: isolate the real meshes and
+      // move the camera in one step so the part is immediately readable.
+      isolationId: id,
+      componentFocusRequest: {
+        id,
+        nonce: (state.componentFocusRequest?.nonce ?? 0) + 1,
+      },
+      mode:
+        state.mode === 'exploded'
+          ? 'exploded'
+          : state.mode === 'upload' || state.mode === 'factory'
+            ? state.mode
+            : 'explore',
       mobileLeft: false,
       mobileRight: true,
       rightOpen: true,
     })
   },
 
-  clearSelection: () => set({ selectedId: null, mobileRight: false }),
+  clearSelection: () =>
+    set({ selectedId: null, isolationId: null, mobileRight: false }),
+
+  exitIsolation: () => set({ isolationId: null }),
 
   toggleLeft: () => set((state) => ({ leftOpen: !state.leftOpen })),
   toggleRight: () => set((state) => ({ rightOpen: !state.rightOpen })),
@@ -145,19 +179,28 @@ export const useAppStore = create((set, get) => ({
     set((state) => ({ camera: { preset, nonce: state.camera.nonce + 1 } })),
 
   focusComponent: (id) =>
-    set((state) => ({
-      componentFocusRequest: {
-        id: id ?? state.selectedId,
-        nonce: (state.componentFocusRequest?.nonce ?? 0) + 1,
-      },
-    })),
+    set((state) => {
+      const componentId = id ?? state.selectedId
+      return {
+        isolationId: componentId,
+        componentFocusRequest: componentId
+          ? {
+              id: componentId,
+              nonce: (state.componentFocusRequest?.nonce ?? 0) + 1,
+            }
+          : null,
+      }
+    }),
 
   toggleAutoRotate: () => set((state) => ({ autoRotate: !state.autoRotate })),
 
   setExplosion: (value) => {
     const explosionTarget = Math.max(0, Math.min(1, Number(value)))
     const state = get()
-    const entering = explosionTarget > 0.01 && state.mode !== 'exploded'
+    // Vision and factory modes own their viewer; exploding their parametric
+    // scene must not switch to the real-car exploded route and unmount it.
+    const sceneOwnsExplosion = state.mode === 'upload' || state.mode === 'factory'
+    const entering = explosionTarget > 0.01 && state.mode !== 'exploded' && !sceneOwnsExplosion
     const mode = entering
       ? 'exploded'
       : explosionTarget === 0 && state.mode === 'exploded'
@@ -166,7 +209,9 @@ export const useAppStore = create((set, get) => ({
     set({
       explosionTarget,
       mode,
-      ...(entering ? { rightOpen: true } : {}),
+      // Exploded view needs the whole vehicle visible; isolation would hide
+      // the very parts the animation is meant to reveal.
+      ...(entering ? { isolationId: null, rightOpen: true } : {}),
     })
   },
 
@@ -203,6 +248,7 @@ export const useAppStore = create((set, get) => ({
       mode: 'overview',
       selectedId: null,
       hoveredId: null,
+      isolationId: null,
       mobileLeft: false,
       mobileRight: false,
       leftOpen: false,
@@ -221,6 +267,11 @@ export const useAppStore = create((set, get) => ({
       headlights: false,
       taillights: false,
       componentFocusRequest: null,
+      uploadImage: null,
+      uploadRecipe: null,
+      uploadStatus: 'idle',
+      uploadError: null,
+      generatedStats: null,
     })),
 
   openMobileLeft: () => set({ mobileLeft: true, mobileRight: false }),
@@ -231,6 +282,39 @@ export const useAppStore = create((set, get) => ({
   setModelStats: (stats) => set({ modelStats: stats }),
   setModelRegistry: (registry) => set({ modelRegistry: registry }),
   setAssetError: (message) => set({ assetError: message, modelReady: false }),
+
+  setUploadImage: (uploadImage) =>
+    set({
+      uploadImage,
+      uploadRecipe: null,
+      uploadStatus: 'idle',
+      uploadError: null,
+      generatedStats: null,
+      selectedId: null,
+      isolationId: null,
+    }),
+  setUploadRecipe: (uploadRecipe) =>
+    set({
+      uploadRecipe,
+      uploadStatus: 'ready',
+      uploadError: null,
+      generatedStats: { parts: uploadRecipe?.parts?.length ?? 0 },
+      selectedId: null,
+      isolationId: null,
+    }),
+  setUploadStatus: (uploadStatus) => set({ uploadStatus }),
+  setUploadError: (uploadError) => set({ uploadError, uploadStatus: 'error' }),
+  setGeneratedStats: (generatedStats) => set({ generatedStats }),
+  clearUpload: () =>
+    set({
+      uploadImage: null,
+      uploadRecipe: null,
+      uploadStatus: 'idle',
+      uploadError: null,
+      generatedStats: null,
+      selectedId: null,
+      isolationId: null,
+    }),
 
   getPaintData: () => getPaint(get().paintId),
   getRimData: () => getRim(get().rimColourId),

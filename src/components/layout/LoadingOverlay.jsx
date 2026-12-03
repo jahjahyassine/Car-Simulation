@@ -9,11 +9,14 @@ export function LoadingOverlay() {
   const active = useProgress((state) => state.active)
   const modelReady = useAppStore((state) => state.modelReady)
   const assetError = useAppStore((state) => state.assetError)
+  const mode = useAppStore((state) => state.mode)
 
   const [leaving, setLeaving] = useState(false)
   const [dismissed, setDismissed] = useState(false)
 
   useEffect(() => {
+    if (mode === 'upload' || mode === 'factory') return undefined
+
     if (assetError) {
       setDismissed(false)
       setLeaving(false)
@@ -28,8 +31,9 @@ export function LoadingOverlay() {
       window.clearTimeout(leaveTimer)
       window.clearTimeout(removeTimer)
     }
-  }, [assetError, modelReady])
+  }, [assetError, modelReady, mode])
 
+  if (mode === 'upload' || mode === 'factory') return null
   if (dismissed && !assetError) return null
 
   if (assetError) {

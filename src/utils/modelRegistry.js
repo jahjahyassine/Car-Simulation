@@ -484,6 +484,30 @@ export function buildModelRegistry(scene) {
   }
 
   registry.setSelection = (componentId) => addOverlays(componentId, registry.selectionMaterial, registry.selectionOverlays)
+
+  /**
+   * Presentation isolation: hide every real mesh outside the selected
+   * component family. Duplicated rim variants stay hidden, and info-only
+   * fiches with no matching meshes leave the vehicle untouched instead of
+   * blanking the scene.
+   */
+  registry.setIsolation = (componentId) => {
+    registry.isolationId = componentId ?? null
+    const meshes = componentId ? registry.meshesById.get(componentId) ?? [] : []
+    // Info-only fiches have no meshes. Treat them like leaving isolation,
+    // otherwise the previously isolated family would stay alone on screen.
+    const canIsolate = Boolean(componentId && meshes.length > 0)
+    const visibleMeshes = new Set(canIsolate ? meshes : [])
+
+    for (const record of registry.records) {
+      if (record.duplicate) {
+        record.mesh.visible = false
+        continue
+      }
+      record.mesh.visible = !canIsolate || visibleMeshes.has(record.mesh)
+    }
+  }
+
   registry.setHover = (componentId) => {
     if (componentId && componentId === registry.currentSelection) {
       removeOverlays(registry.hoverOverlays)
@@ -517,6 +541,7 @@ export function buildModelRegistry(scene) {
     for (const mesh of originalMeshes) {
       const original = mesh.userData.auto3dOriginalMaterial
       if (original) mesh.material = original
+      mesh.visible = !mesh.userData.auto3dDuplicate
     }
     for (const material of registry.materialClones) material.dispose()
     registry.materialClones.length = 0

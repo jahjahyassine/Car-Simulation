@@ -244,6 +244,97 @@ export function battery(params = {}) {
   return g
 }
 
+function colouredMaterial(colour, metalness = 0.55, roughness = 0.4) {
+  return new THREE.MeshStandardMaterial({ color: colour, metalness, roughness })
+}
+
+// Generic primitives used by the vision-to-scene planner. They keep generated
+// assemblies legible when a detected component has no dedicated mechanical part.
+export function block(params = {}) {
+  const { width = 0.4, height = 0.25, depth = 0.35, colour = 0x8a9098 } = params
+  const g = group('block')
+  const body = new THREE.Mesh(
+    new THREE.BoxGeometry(width, height, depth),
+    colouredMaterial(colour),
+  )
+  body.name = 'body'
+  g.add(body)
+  return g
+}
+
+export function cylinder(params = {}) {
+  const { radius = 0.12, length = 0.3, colour = 0xc9cdd2 } = params
+  const g = group('cylinder')
+  const body = new THREE.Mesh(
+    new THREE.CylinderGeometry(radius, radius, length, 32),
+    colouredMaterial(colour, 0.8, 0.28),
+  )
+  body.name = 'body'
+  g.add(body)
+  return g
+}
+
+export function plate(params = {}) {
+  const { width = 0.4, thickness = 0.025, depth = 0.3, colour = 0x4a4f55 } = params
+  const g = group('plate')
+  const body = new THREE.Mesh(
+    new THREE.BoxGeometry(width, thickness, depth),
+    colouredMaterial(colour, 0.65, 0.38),
+  )
+  body.name = 'body'
+  g.add(body)
+  return g
+}
+
+export function tube(params = {}) {
+  const { radius = 0.08, length = 0.4, colour = 0x50565e } = params
+  const g = group('tube')
+  const body = new THREE.Mesh(
+    new THREE.CylinderGeometry(radius, radius, length, 24),
+    colouredMaterial(colour, 0.6, 0.42),
+  )
+  body.name = 'body'
+  body.rotation.z = Math.PI / 2
+  g.add(body)
+  return g
+}
+
+export function gear(params = {}) {
+  const { radius = 0.12, teeth = 12, thickness = 0.04, colour = 0x8a9098 } = params
+  const g = group('gear')
+  const hub = new THREE.Mesh(
+    new THREE.CylinderGeometry(radius, radius, thickness, 32),
+    colouredMaterial(colour, 0.85, 0.3),
+  )
+  hub.name = 'hub'
+  hub.rotation.x = Math.PI / 2
+  g.add(hub)
+  for (let i = 0; i < teeth; i += 1) {
+    const angle = (i / teeth) * Math.PI * 2
+    const tooth = new THREE.Mesh(
+      new THREE.BoxGeometry(radius * 0.24, radius * 0.3, thickness),
+      colouredMaterial(colour, 0.85, 0.3),
+    )
+    tooth.name = `tooth_${i}`
+    tooth.position.set(Math.cos(angle) * radius, Math.sin(angle) * radius, 0)
+    tooth.rotation.z = angle
+    g.add(tooth)
+  }
+  return g
+}
+
+export function sphere(params = {}) {
+  const { radius = 0.12, colour = 0xc9cdd2 } = params
+  const g = group('sphere')
+  const body = new THREE.Mesh(
+    new THREE.SphereGeometry(radius, 24, 16),
+    colouredMaterial(colour, 0.5, 0.35),
+  )
+  body.name = 'body'
+  g.add(body)
+  return g
+}
+
 // Assemble a simple inline-4 engine group
 export function inline4Engine() {
   const g = group('engine_assembly')
@@ -283,4 +374,9 @@ export function inline4Engine() {
   return g
 }
 
-export default { bolt, nut, piston, connectingRod, crankshaft, cylinderBlock, cylinderHead, oilPan, gasket, valve, wheelAssembly, brakeDisc, brakeCaliper, battery, inline4Engine, materials }
+export default {
+  block, cylinder, plate, tube, gear, sphere,
+  bolt, nut, piston, connectingRod, crankshaft, cylinderBlock,
+  cylinderHead, oilPan, gasket, valve, wheelAssembly, brakeDisc,
+  brakeCaliper, battery, inline4Engine, materials,
+}

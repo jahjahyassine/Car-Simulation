@@ -32,6 +32,7 @@ const PANEL_MODES = new Set([
   'systems',
   'maintenance',
   'drawing',
+  'upload',
 ])
 
 export function TopBar() {
