@@ -91,7 +91,7 @@ export function LeftExplorer() {
 
   return (
     <aside
-      className={`sidebar sidebar-left ${leftOpen ? 'is-desktop-open' : ''} ${mobileLeft ? 'is-open' : ''}`}
+      className={`sidebar sidebar--left ${leftOpen ? 'sidebar--desktop-open' : ''} ${mobileLeft ? 'sidebar--open' : ''}`}
       aria-label="Explorateur de composants"
     >
       <div className="panel-heading explorer-heading">
@@ -101,9 +101,9 @@ export function LeftExplorer() {
         </div>
         <button
           type="button"
-          className="icon-button panel-close"
+          className="panel-close"
           onClick={handleClose}
-          aria-label="Fermer l’explorateur"
+          aria-label="Fermer l'explorateur"
         >
           <X size={17} />
         </button>
@@ -114,7 +114,7 @@ export function LeftExplorer() {
           type="button"
           role="tab"
           aria-selected={view === 'components'}
-          className={`explorer-tab ${view === 'components' ? 'is-active' : ''}`}
+          className={`explorer-tab ${view === 'components' ? 'explorer-tab--active' : ''}`}
           onClick={() => setView('components')}
         >
           Pièces
@@ -123,7 +123,7 @@ export function LeftExplorer() {
           type="button"
           role="tab"
           aria-selected={view === 'assembly'}
-          className={`explorer-tab ${view === 'assembly' ? 'is-active' : ''}`}
+          className={`explorer-tab ${view === 'assembly' ? 'explorer-tab--active' : ''}`}
           onClick={() => setView('assembly')}
         >
           Assemblage
@@ -134,132 +134,132 @@ export function LeftExplorer() {
         <PartsTree />
       ) : (
         <>
-      <div className="explorer-summary">
-        <span>{COMPONENTS.length} fiches</span>
-        <span className="summary-dot" aria-hidden="true" />
-        <span>{availableCount} avec géométrie</span>
-      </div>
-
-      <label className="search-field">
-        <Search size={16} aria-hidden="true" />
-        <input
-          type="search"
-          value={query}
-          onChange={(event) => setQuery(event.target.value)}
-          placeholder="Rechercher une pièce…"
-          aria-label="Rechercher un composant"
-          data-explorer-search
-        />
-        {query ? (
-          <button
-            type="button"
-            className="search-clear"
-            onClick={() => setQuery('')}
-            aria-label="Effacer la recherche"
-          >
-            <X size={14} />
-          </button>
-        ) : (
-          <kbd className="search-shortcut">/</kbd>
-        )}
-      </label>
-
-      {normalisedQuery ? (
-        <p className="search-result-count" aria-live="polite">
-          {resultCount} résultat{resultCount > 1 ? 's' : ''} pour « {query.trim()} »
-        </p>
-      ) : null}
-
-      <div className="explorer-scroll">
-        {filteredGroups.length === 0 ? (
-          <div className="explorer-empty">
-            <Search size={22} />
-            <p>Aucun composant ne correspond à cette recherche.</p>
-            <button type="button" className="text-button" onClick={() => setQuery('')}>
-              Effacer la recherche
-            </button>
+          <div className="explorer-summary">
+            <span>{COMPONENTS.length} fiches</span>
+            <span className="summary-dot" aria-hidden="true" />
+            <span>{availableCount} avec géométrie</span>
           </div>
-        ) : (
-          filteredGroups.map((category) => {
-            const isOpen = normalisedQuery || openCategories[category.id]
-            const contentId = `explorer-category-${category.id}`
-            return (
-              <section className="explorer-category" key={category.id}>
-                <button
-                  type="button"
-                  className={`category-toggle ${isOpen ? 'is-open' : ''}`}
-                  onClick={() => toggleCategory(category.id)}
-                  aria-expanded={isOpen}
-                  aria-controls={contentId}
-                >
-                  <span className="category-title">
-                    <ComponentIcon name={category.icon} size={15} />
-                    <span>{category.label}</span>
-                  </span>
-                  <span className="category-count">
-                    {category.components.length}
-                    <ChevronDown size={14} aria-hidden="true" />
-                  </span>
+
+          <label className="search-field">
+            <Search size={16} aria-hidden="true" />
+            <input
+              type="search"
+              value={query}
+              onChange={(event) => setQuery(event.target.value)}
+              placeholder="Rechercher une pièce…"
+              aria-label="Rechercher un composant"
+              data-explorer-search
+            />
+            {query ? (
+              <button
+                type="button"
+                className="search-clear"
+                onClick={() => setQuery('')}
+                aria-label="Effacer la recherche"
+              >
+                <X size={14} />
+              </button>
+            ) : (
+              <kbd className="search-shortcut">/</kbd>
+            )}
+          </label>
+
+          {normalisedQuery ? (
+            <p className="search-result-count" aria-live="polite">
+              {resultCount} résultat{resultCount > 1 ? 's' : ''} pour « {query.trim()} »
+            </p>
+          ) : null}
+
+          <div className="explorer-scroll">
+            {filteredGroups.length === 0 ? (
+              <div className="explorer-empty">
+                <Search size={22} />
+                <p>Aucun composant ne correspond à cette recherche.</p>
+                <button type="button" className="btn btn--text" onClick={() => setQuery('')}>
+                  Effacer la recherche
                 </button>
+              </div>
+            ) : (
+              filteredGroups.map((category) => {
+                const isOpen = normalisedQuery || openCategories[category.id]
+                const contentId = `explorer-category-${category.id}`
+                return (
+                  <section className="explorer-category" key={category.id}>
+                    <button
+                      type="button"
+                      className={`category-toggle ${isOpen ? 'category-toggle--open' : ''}`}
+                      onClick={() => toggleCategory(category.id)}
+                      aria-expanded={isOpen}
+                      aria-controls={contentId}
+                    >
+                      <span className="category-title">
+                        <ComponentIcon name={category.icon} size={15} />
+                        <span>{category.label}</span>
+                      </span>
+                      <span className="category-count">
+                        {category.components.length}
+                        <ChevronDown size={14} aria-hidden="true" />
+                      </span>
+                    </button>
 
-                {isOpen ? (
-                  <div className="category-items" id={contentId}>
-                    {category.components.map((component) => {
-                      const isSelected = component.id === selectedId
-                      const isHovered = component.id === hoveredId
-                      return (
-                        <button
-                          type="button"
-                          key={component.id}
-                          className={[
-                            'explorer-item',
-                            isSelected ? 'is-selected' : '',
-                            isHovered ? 'is-hovered' : '',
-                            !component.available ? 'is-unavailable' : '',
-                          ]
-                            .filter(Boolean)
-                            .join(' ')}
-                          onClick={() => handleSelect(component)}
-                          onMouseEnter={() => setHovered(component.id)}
-                          onMouseLeave={() => setHovered(null)}
-                          onFocus={() => setHovered(component.id)}
-                          onBlur={() => setHovered(null)}
-                          aria-current={isSelected ? 'true' : undefined}
-                          aria-label={`${component.name}${component.available ? '' : ' — fiche pédagogique sans géométrie'}`}
-                        >
-                          <span className="explorer-icon">
-                            <ComponentIcon name={component.icon} size={17} />
-                          </span>
-                          <span className="explorer-copy">
-                            <span className="explorer-name">{component.name}</span>
-                            <span className="explorer-tagline">{component.tagline}</span>
-                          </span>
-                          <span
-                            className={`availability-dot ${component.available ? 'is-available' : 'is-info-only'}`}
-                            title={
-                              component.available
-                                ? 'Géométrie présente dans le modèle'
-                                : 'Fiche pédagogique : géométrie absente du modèle'
-                            }
-                          />
-                        </button>
-                      )
-                    })}
-                  </div>
-                ) : null}
-              </section>
-            )
-          })
-        )}
-      </div>
+                    {isOpen ? (
+                      <div className="category-items" id={contentId}>
+                        {category.components.map((component) => {
+                          const isSelected = component.id === selectedId
+                          const isHovered = component.id === hoveredId
+                          return (
+                            <button
+                              type="button"
+                              key={component.id}
+                              className={[
+                                'explorer-item',
+                                isSelected ? 'explorer-item--selected' : '',
+                                isHovered ? 'explorer-item--hovered' : '',
+                                !component.available ? 'explorer-item--unavailable' : '',
+                              ]
+                                .filter(Boolean)
+                                .join(' ')}
+                              onClick={() => handleSelect(component)}
+                              onMouseEnter={() => setHovered(component.id)}
+                              onMouseLeave={() => setHovered(null)}
+                              onFocus={() => setHovered(component.id)}
+                              onBlur={() => setHovered(null)}
+                              aria-current={isSelected ? 'true' : undefined}
+                              aria-label={`${component.name}${component.available ? '' : ' — fiche pédagogique sans géométrie'}`}
+                            >
+                              <span className="explorer-icon">
+                                <ComponentIcon name={component.icon} size={17} />
+                              </span>
+                              <span className="explorer-copy">
+                                <span className="explorer-name">{component.name}</span>
+                                <span className="explorer-tagline">{component.tagline}</span>
+                              </span>
+                              <span
+                                className={`availability-dot ${component.available ? 'availability-dot--available' : ''}`}
+                                title={
+                                  component.available
+                                    ? 'Géométrie présente dans le modèle'
+                                    : 'Fiche pédagogique : géométrie absente du modèle'
+                                }
+                              />
+                            </button>
+                          )
+                        })}
+                      </div>
+                    ) : null}
+                  </section>
+                )
+              })
+            )}
+          </div>
 
-      <div className="explorer-note">
-        <Info size={15} aria-hidden="true" />
-        <p>
-          Le point rouge signale une géométrie réelle. Les fiches sans géométrie sont
-          pédagogiques et ne prétendent pas être présentes dans le GLB.
-        </p>
-      </div>
+          <div className="explorer-note">
+            <Info size={15} aria-hidden="true" />
+            <p>
+              Le point rouge signale une géométrie réelle. Les fiches sans géométrie sont
+              pédagogiques et ne prétendent pas être présentes dans le GLB.
+            </p>
+          </div>
         </>
       )}
     </aside>

@@ -54,7 +54,7 @@ function formatDimensions(dimensions) {
 
 function AvailabilityBadge({ available }) {
   return (
-    <span className={`availability-badge ${available ? 'is-available' : 'is-info-only'}`}>
+    <span className={`availability-badge ${available ? 'availability-badge--available' : 'availability-badge--info-only'}`}>
       {available ? <Check size={12} /> : <BookOpen size={12} />}
       {available ? 'Géométrie présente' : 'Fiche pédagogique'}
     </span>
@@ -84,7 +84,7 @@ function OverviewContent() {
       <div className="overview-hero">
         <span className="panel-eyebrow">Porsche 992 GT3 R</span>
         <h3>
-          L’architecture
+          L'architecture
           <br />
           <span>de la performance.</span>
         </h3>
@@ -96,11 +96,11 @@ function OverviewContent() {
       </div>
 
       <div className="overview-actions">
-        <button type="button" className="primary-button" onClick={startExploring}>
+        <button type="button" className="btn btn--primary btn--full" onClick={startExploring}>
           Explorer les {availableCount} composants
           <ArrowUpRight size={16} />
         </button>
-        <button type="button" className="secondary-button" onClick={() => setMode('config')}>
+        <button type="button" className="btn btn--secondary btn--full" onClick={() => setMode('config')}>
           <Settings2 size={15} />
           Configurer la voiture
         </button>
@@ -134,7 +134,7 @@ function OverviewContent() {
         <span className="dimension-note">L × l × H</span>
       </div>
 
-      <div className="info-callout info-callout-neutral">
+      <div className="callout callout--accent">
         <Info size={17} aria-hidden="true" />
         <div>
           <strong>Ce que le fichier ne contient pas</strong>
@@ -157,7 +157,7 @@ function OverviewContent() {
         </div>
       </div>
 
-      <details className="panel-disclosure">
+      <details className="disclosure">
         <summary>
           Comment explorer le modèle
           <ChevronDown size={15} aria-hidden="true" />
@@ -176,7 +176,7 @@ function OverviewContent() {
           <li>
             <span>03</span>
             Utilisez le dock inférieur pour changer de vue, écarter la structure ou
-            révéler l’habitacle.
+            révéler l'habitacle.
           </li>
         </ol>
       </details>
@@ -245,7 +245,7 @@ function ExploreContent() {
         </div>
       </div>
 
-      <button type="button" className="primary-button full-button" onClick={openExplorer}>
+      <button type="button" className="btn btn--primary btn--full" onClick={openExplorer}>
         Ouvrir la bibliothèque
         <ChevronRight size={16} />
       </button>
@@ -273,14 +273,14 @@ function ExplodedContent() {
 
   return (
     <div className="panel-content exploded-content">
-      <div className="large-panel-icon exploded-icon">
+      <div className="large-panel-icon large-panel-icon--accent">
         <Layers size={23} />
       </div>
       <span className="panel-eyebrow">Anatomie de la structure</span>
       <h3>Une lecture en profondeur.</h3>
       <p>
         Les groupes réellement présents dans le fichier sont écartés depuis leur
-        position d’origine. La vue reste réversible et chaque pièce revient exactement
+        position d'origine. La vue reste réversible et chaque pièce revient exactement
         à sa place.
       </p>
 
@@ -308,7 +308,7 @@ function ExplodedContent() {
       {percent > 0 ? (
         <button
           type="button"
-          className="secondary-button full-button"
+          className="btn btn--secondary btn--full"
           onClick={() => setExplosion(0)}
         >
           <RotateCcw size={15} />
@@ -326,7 +326,7 @@ function ExplodedContent() {
         <li>Châssis Kevlar, radiateur et échappement</li>
       </ul>
 
-      <div className="info-callout info-callout-neutral">
+      <div className="callout callout--accent">
         <Info size={17} aria-hidden="true" />
         <div>
           <strong>Une vue fidèle à la hiérarchie</strong>
@@ -362,12 +362,12 @@ function PaintSelector() {
         <SectionTitle>Peinture</SectionTitle>
         <span className="config-value">{activePaint?.name}</span>
       </div>
-      <div className="swatch-grid swatch-grid-paint">
+      <div className="swatch-grid swatch-grid--paint">
         {PAINTS.map((paint) => (
           <button
             key={paint.id}
             type="button"
-            className={`paint-swatch ${paint.id === paintId ? 'is-active' : ''}`}
+            className={`paint-swatch ${paint.id === paintId ? 'paint-swatch--active' : ''}`}
             onClick={() => setPaint(paint.id)}
             aria-pressed={paint.id === paintId}
             title={paint.name}
@@ -403,7 +403,7 @@ function RimSelector() {
           <button
             key={rim.id}
             type="button"
-            className={`rim-dot-button ${rim.id === rimColourId ? 'is-active' : ''}`}
+            className={`rim-dot-button ${rim.id === rimColourId ? 'rim-dot-button--active' : ''}`}
             onClick={() => setRimColour(rim.id)}
             aria-label={rim.name}
             aria-pressed={rim.id === rimColourId}
@@ -429,7 +429,7 @@ function EnvironmentSelector() {
           <button
             key={environment.id}
             type="button"
-            className={`environment-option ${environment.id === environmentId ? 'is-active' : ''}`}
+            className={`environment-option ${environment.id === environmentId ? 'environment-option--active' : ''}`}
             onClick={() => setEnvironment(environment.id)}
             aria-pressed={environment.id === environmentId}
           >
@@ -510,8 +510,8 @@ function ConfigContent() {
         </span>
         <h3>Composez votre spécification.</h3>
         <p>
-          Les réglages modifient les matériaux, l’éclairage et l’environnement de la
-          scène. La géométrie et les textures d’origine du modèle sont conservées.
+          Les réglages modifient les matériaux, l'éclairage et l'environnement de la
+          scène. La géométrie et les textures d'origine du modèle sont conservées.
         </p>
       </div>
 
@@ -521,7 +521,7 @@ function ConfigContent() {
       <LightingControls />
 
       <div className="config-footer-actions">
-        <button type="button" className="secondary-button full-button" onClick={resetConfiguration}>
+        <button type="button" className="btn btn--secondary btn--full" onClick={resetConfiguration}>
           <RotateCcw size={15} />
           Réinitialiser la configuration
         </button>
@@ -550,7 +550,7 @@ function ComponentDetails({ component }) {
   return (
     <div className="panel-content component-details" key={component.id}>
       <div className="component-summary">
-        <span className={`component-hero-icon ${component.available ? '' : 'is-info-only'}`}>
+        <span className={`component-hero-icon ${component.available ? '' : 'component-hero-icon--info-only'}`}>
           <ComponentIcon name={component.icon} size={23} />
         </span>
         <div>
@@ -567,7 +567,7 @@ function ComponentDetails({ component }) {
       </div>
 
       {!component.available ? (
-        <div className="info-callout info-callout-neutral">
+        <div className="callout callout--accent">
           <TriangleAlert size={17} aria-hidden="true" />
           <div>
             <strong>Aucune géométrie dans ce fichier</strong>
@@ -580,7 +580,7 @@ function ComponentDetails({ component }) {
       ) : null}
 
       {isIsolated ? (
-        <div className="info-callout info-callout-neutral" data-testid="isolation-callout">
+        <div className="callout callout--accent" data-testid="isolation-callout">
           <Crosshair size={17} aria-hidden="true" />
           <div>
             <strong>Vue isolée active</strong>
@@ -599,7 +599,7 @@ function ComponentDetails({ component }) {
         {hasGeometry ? (
           <button
             type="button"
-            className="primary-button compact-button"
+            className="btn btn--primary btn--compact"
             onClick={() => focusComponent(component.id)}
           >
             <Crosshair size={15} />
@@ -609,7 +609,7 @@ function ComponentDetails({ component }) {
         {isIsolated ? (
           <button
             type="button"
-            className="secondary-button compact-button"
+            className="btn btn--secondary btn--compact"
             onClick={exitIsolation}
           >
             <EyeOff size={15} />
@@ -620,7 +620,7 @@ function ComponentDetails({ component }) {
         ['habitacle', 'sieges', 'volant', 'ecrans', 'arceau', 'harnais'].includes(component.id) ? (
           <button
             type="button"
-            className="secondary-button compact-button"
+            className="btn btn--secondary btn--compact"
             onClick={toggleTransparency}
             aria-pressed={transparency}
           >
@@ -655,12 +655,12 @@ function ComponentDetails({ component }) {
       </div>
 
       {component.technical?.length ? (
-        <details className="panel-disclosure detail-disclosure">
+        <details className="disclosure">
           <summary>
             Repères techniques
             <ChevronDown size={15} aria-hidden="true" />
           </summary>
-          <dl className="technical-list">
+          <dl className="tech-list">
             {component.technical.map(([label, value]) => (
               <div key={label}>
                 <dt>{label}</dt>
@@ -671,7 +671,7 @@ function ComponentDetails({ component }) {
         </details>
       ) : null}
 
-      <details className="panel-disclosure detail-disclosure" open>
+      <details className="disclosure" open>
         <summary>
           Dans le fichier 3D
           <ChevronDown size={15} aria-hidden="true" />
@@ -690,7 +690,7 @@ function ComponentDetails({ component }) {
       ) : null}
 
       <div className="component-footer">
-        <button type="button" className="text-button" onClick={clearSelection}>
+        <button type="button" className="btn btn--text" onClick={clearSelection}>
           <ChevronRight size={13} className="rotate-180" />
           Revenir au panneau général
         </button>
@@ -740,8 +740,8 @@ export function RightPanel() {
 
   return (
     <aside
-      className={`sidebar sidebar-right ${rightOpen ? 'is-desktop-open' : ''} ${mobileRight ? 'is-open' : ''}`}
-      aria-label="Panneau d’informations et de configuration"
+      className={`sidebar sidebar--right ${rightOpen ? 'sidebar--desktop-open' : ''} ${mobileRight ? 'sidebar--open' : ''}`}
+      aria-label="Panneau d'informations et de configuration"
     >
       <div className="panel-heading">
         <div>
@@ -751,7 +751,7 @@ export function RightPanel() {
         <div className="panel-heading-actions">
           <button
             type="button"
-            className="icon-button panel-close"
+            className="panel-close"
             onClick={handleClose}
             aria-label="Fermer le panneau"
           >

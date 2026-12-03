@@ -134,12 +134,12 @@ export function TopBar() {
 
   return (
     <header className="topbar">
-      <div className="topbar-brand">
+      <div className="topbar__brand">
         <button
           type="button"
           className="brand-button"
           onClick={() => handleMode('overview')}
-          aria-label="AUTO3D — revenir à la vue d’ensemble"
+          aria-label="AUTO3D — revenir à la vue d'ensemble"
         >
           <BrandMark />
           <span className="brand-copy">
@@ -159,7 +159,7 @@ export function TopBar() {
           <button
             key={item.id}
             type="button"
-            className={`nav-link ${mode === item.id ? 'is-active' : ''}`}
+            className={`nav-link ${mode === item.id ? 'nav-link--active' : ''}`}
             onClick={() => handleMode(item.id)}
             aria-current={mode === item.id ? 'page' : undefined}
           >
@@ -167,10 +167,10 @@ export function TopBar() {
           </button>
         ))}
 
-        <div className={`tools-nav ${toolsOpen ? 'is-open' : ''}`} ref={toolsRef}>
+        <div className={`tools-nav ${toolsOpen ? 'tools-nav--open' : ''}`} ref={toolsRef}>
           <button
             type="button"
-            className={`nav-link tools-trigger ${toolsActive ? 'is-active' : ''}`}
+            className={`nav-link tools-trigger ${toolsActive ? 'tools-trigger--active' : ''}`}
             onClick={() => setToolsOpen((open) => !open)}
             aria-haspopup="menu"
             aria-expanded={toolsOpen}
@@ -181,18 +181,18 @@ export function TopBar() {
           </button>
 
           {toolsOpen ? (
-            <div className="tools-menu" role="menu" aria-label="Outils d’ingénierie">
-              <span className="tools-menu-kicker">Analyse & ingénierie</span>
+            <div className="tools-menu" role="menu" aria-label="Outils d'ingénierie">
+              <span className="tools-menu__kicker">Analyse & ingénierie</span>
               {TOOL_MODES.map((item) => (
                 <button
                   key={item.id}
                   type="button"
                   role="menuitem"
-                  className={`tools-item ${mode === item.id ? 'is-active' : ''}`}
+                  className={`tools-item ${mode === item.id ? 'tools-item--active' : ''}`}
                   onClick={() => handleMode(item.id)}
                 >
                   <span className="tools-index">{item.index}</span>
-                  <span className="tools-item-copy">
+                  <span className="tools-item__copy">
                     <strong>{item.label}</strong>
                     <small>{item.description}</small>
                   </span>
@@ -203,10 +203,10 @@ export function TopBar() {
         </div>
       </nav>
 
-      <div className="topbar-actions">
+      <div className="topbar__actions">
         <button
           type="button"
-          className={`panel-toggle ${leftOpen ? 'is-active' : ''}`}
+          className={`panel-toggle ${leftOpen ? 'panel-toggle--active' : ''}`}
           onClick={handleLeftPanel}
           aria-label="Afficher les composants"
           aria-pressed={leftOpen}
@@ -216,7 +216,7 @@ export function TopBar() {
         </button>
         <button
           type="button"
-          className={`panel-toggle ${rightOpen ? 'is-active' : ''}`}
+          className={`panel-toggle ${rightOpen ? 'panel-toggle--active' : ''}`}
           onClick={handleRightPanel}
           aria-label="Afficher le panneau de détails"
           aria-pressed={rightOpen}
@@ -225,11 +225,11 @@ export function TopBar() {
           <span>Détails</span>
         </button>
 
-        <span className="topbar-action-divider" aria-hidden="true" />
+        <span className="topbar__divider" aria-hidden="true" />
 
         <button
           type="button"
-          className="topbar-quiet-action"
+          className="topbar__quiet-action"
           onClick={handleReset}
           aria-label="Réinitialiser toute la scène"
           title="Réinitialiser toute la scène"
@@ -239,7 +239,7 @@ export function TopBar() {
         </button>
         <button
           type="button"
-          className="topbar-icon-action"
+          className="topbar__icon-action"
           onClick={toggleFullscreen}
           aria-label={fullscreen ? 'Quitter le plein écran' : 'Passer en plein écran'}
           title={fullscreen ? 'Quitter le plein écran' : 'Passer en plein écran'}
@@ -249,7 +249,7 @@ export function TopBar() {
 
         <button
           type="button"
-          className={`topbar-icon-action nav-toggle ${mobileMenuOpen ? 'is-active' : ''}`}
+          className={`topbar__icon-action nav-toggle ${mobileMenuOpen ? 'is-active' : ''}`}
           onClick={() => setMobileMenuOpen((open) => !open)}
           aria-label={mobileMenuOpen ? 'Fermer le menu' : 'Ouvrir le menu'}
           aria-expanded={mobileMenuOpen}
@@ -267,16 +267,16 @@ export function TopBar() {
             aria-label="Fermer le menu"
           />
           <div className="mobile-nav" aria-label="Menu mobile">
-            <div className="mobile-nav-section">
-              <span className="mobile-nav-kicker">Découvrir</span>
+            <div className="mobile-nav__section">
+              <span className="mobile-nav__kicker">Découvrir</span>
               {PRIMARY_MODES.map((item) => (
                 <button
                   key={item.id}
                   type="button"
-                  className={`mobile-nav-link ${mode === item.id ? 'is-active' : ''}`}
+                  className={`mobile-nav__link ${mode === item.id ? 'mobile-nav__link--active' : ''}`}
                   onClick={() => handleMode(item.id)}
                 >
-                  <span className="mobile-nav-index">{item.index}</span>
+                  <span className="mobile-nav__index">{item.index}</span>
                   <span>
                     <strong>{item.label}</strong>
                     <small>{item.description}</small>
@@ -284,16 +284,16 @@ export function TopBar() {
                 </button>
               ))}
             </div>
-            <div className="mobile-nav-section">
-              <span className="mobile-nav-kicker">Outils d’ingénierie</span>
+            <div className="mobile-nav__section">
+              <span className="mobile-nav__kicker">Outils d'ingénierie</span>
               {TOOL_MODES.map((item) => (
                 <button
                   key={item.id}
                   type="button"
-                  className={`mobile-nav-link ${mode === item.id ? 'is-active' : ''}`}
+                  className={`mobile-nav__link ${mode === item.id ? 'mobile-nav__link--active' : ''}`}
                   onClick={() => handleMode(item.id)}
                 >
-                  <span className="mobile-nav-index">{item.index}</span>
+                  <span className="mobile-nav__index">{item.index}</span>
                   <span>
                     <strong>{item.label}</strong>
                     <small>{item.description}</small>
@@ -301,8 +301,8 @@ export function TopBar() {
                 </button>
               ))}
             </div>
-            <div className="mobile-nav-footer">
-              <button type="button" className="secondary-button" onClick={handleReset}>
+            <div className="mobile-nav__footer">
+              <button type="button" className="btn btn--secondary btn--full" onClick={handleReset}>
                 <RotateCcw size={15} /> Réinitialiser la scène
               </button>
               <span>{APP_MODES.length} espaces · modèle local</span>

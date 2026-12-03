@@ -77,7 +77,7 @@ export function BottomBar() {
 
   return (
     <div className="stage-dock" role="toolbar" aria-label="Contrôles de la scène 3D">
-      <div className="dock-camera-group">
+      <div className="dock-group dock-camera-group">
         <span className="dock-label">
           <Camera size={14} aria-hidden="true" />
           Caméra
@@ -89,7 +89,7 @@ export function BottomBar() {
               <button
                 key={preset.id}
                 type="button"
-                className={`dock-camera-button ${cameraPreset === preset.id ? 'is-active' : ''}`}
+                className={`dock-camera-button ${cameraPreset === preset.id ? 'dock-camera-button--active' : ''}`}
                 onClick={() => requestCamera(preset.id)}
                 title={preset.title}
                 aria-label={preset.title}
@@ -107,7 +107,7 @@ export function BottomBar() {
       <div className="dock-utility-group">
         <button
           type="button"
-          className={`dock-action ${autoRotate ? 'is-active' : ''}`}
+          className={`dock-action ${autoRotate ? 'dock-action--active' : ''}`}
           onClick={toggleAutoRotate}
           title="Rotation automatique"
           aria-label="Activer ou désactiver la rotation automatique"
@@ -118,7 +118,7 @@ export function BottomBar() {
         </button>
         <button
           type="button"
-          className="dock-action dock-action-icon"
+          className="dock-action dock-action--icon"
           onClick={() => requestCamera('threeQuarter')}
           title="Recentrer la caméra"
           aria-label="Recentrer la caméra"
@@ -127,7 +127,7 @@ export function BottomBar() {
         </button>
         <button
           type="button"
-          className={`dock-action transparency-toggle ${transparency ? 'is-active' : ''}`}
+          className={`dock-action ${transparency ? 'dock-action--active' : ''}`}
           onClick={toggleTransparency}
           title="Rendre la carrosserie translucide"
           aria-label="Activer ou désactiver la transparence"
@@ -140,11 +140,11 @@ export function BottomBar() {
         <div className={`dock-animation ${motionOpen ? 'is-open' : ''}`} ref={motionRef}>
           <button
             type="button"
-            className={`dock-action ${motionActive ? 'is-active' : ''}`}
+            className={`dock-action ${motionActive ? 'dock-action--active' : ''}`}
             onClick={() => setMotionOpen((open) => !open)}
             aria-haspopup="dialog"
             aria-expanded={motionOpen}
-            title="Commandes d’animation"
+            title="Commandes d'animation"
           >
             <Gauge size={15} />
             <span>Animations</span>
@@ -154,14 +154,14 @@ export function BottomBar() {
 
           {motionOpen ? (
             <div className="motion-popover" role="dialog" aria-label="Animations du véhicule">
-              <div className="motion-popover-head">
+              <div className="motion-popover__head">
                 <span>Mouvement</span>
                 <small>Roues, route et ouvrants</small>
               </div>
-              <div className="motion-popover-actions">
+              <div className="motion-popover__actions">
                 <button
                   type="button"
-                  className={`motion-toggle ${wheelSpin ? 'is-active' : ''}`}
+                  className={`motion-toggle ${wheelSpin ? 'motion-toggle--active' : ''}`}
                   onClick={toggleWheelSpin}
                   aria-pressed={wheelSpin}
                 >
@@ -170,7 +170,7 @@ export function BottomBar() {
                 </button>
                 <button
                   type="button"
-                  className={`motion-toggle ${driving ? 'is-active' : ''}`}
+                  className={`motion-toggle ${driving ? 'motion-toggle--active' : ''}`}
                   onClick={toggleDriving}
                   aria-pressed={driving}
                 >
@@ -179,7 +179,7 @@ export function BottomBar() {
                 </button>
                 <button
                   type="button"
-                  className={`motion-toggle ${doorsOpen ? 'is-active' : ''}`}
+                  className={`motion-toggle ${doorsOpen ? 'motion-toggle--active' : ''}`}
                   onClick={toggleDoors}
                   aria-pressed={doorsOpen}
                 >
@@ -209,22 +209,22 @@ export function BottomBar() {
         </div>
       </div>
 
-      <span className="dock-divider dock-divider-last" aria-hidden="true" />
+      <span className="dock-divider" aria-hidden="true" />
 
-      <div className="dock-explode-group">
+      <div className="dock-group dock-explode-group">
         <span className="dock-label">
           <Layers size={14} aria-hidden="true" />
           Éclaté
         </span>
         <input
           type="range"
-          className="dock-slider explode-slider"
+          className="dock-slider"
           min="0"
           max="100"
           step="1"
           value={explosionPercent}
           onChange={(event) => setExplosion(Number(event.target.value) / 100)}
-          aria-label="Niveau d’éclatement de la vue"
+          aria-label="Niveau d'éclatement de la vue"
           style={{ '--range-progress': `${explosionPercent}%` }}
         />
         <span className="dock-value" aria-hidden="true">

@@ -49,7 +49,7 @@ export function LoadingOverlay() {
           <p className="loading-message">{assetError.message}</p>
           <button
             type="button"
-            className="primary-button loading-retry"
+            className="btn btn--primary btn--full loading-retry"
             onClick={() => window.location.reload()}
           >
             <RotateCcw size={16} />
@@ -76,7 +76,7 @@ export function LoadingOverlay() {
 
   return (
     <div
-      className={`loading-overlay ${leaving ? 'is-leaving' : ''}`}
+      className={`loading-overlay ${leaving ? 'loading-overlay--leaving' : ''}`}
       aria-hidden={leaving ? 'true' : undefined}
       data-testid="loading-overlay"
     >

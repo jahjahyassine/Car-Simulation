@@ -57,7 +57,7 @@ export function StageHud() {
       )}
 
       {component ? (
-        <div className={`stage-readout ${component.available ? 'is-available' : 'is-info-only'}`}>
+        <div className={`stage-readout ${component.available ? 'stage-readout--available' : 'stage-readout--info-only'}`}>
           <span className="readout-kicker">{readout.label}</span>
           <div className="readout-main">
             <span className="readout-icon">
@@ -70,7 +70,7 @@ export function StageHud() {
           </div>
           <span className="readout-status">
             <span
-              className={`status-dot ${isIsolated ? 'is-isolated' : component.available ? '' : 'is-warning'}`}
+              className={`status-dot ${isIsolated ? 'status-dot--isolated' : component.available ? '' : 'status-dot--warning'}`}
             />
             {isIsolated
               ? 'Vue isolée'
